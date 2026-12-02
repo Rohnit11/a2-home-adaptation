@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EFE6">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Home Adaptation · Team A2 test</title>
+<meta name="description" content="A 4-minute student prototype from HEC Paris. No right or wrong answers, and nothing is being sold.">
+<meta property="og:title" content="Help us test an idea · Home Adaptation">
+<meta property="og:description" content="A 4-minute student prototype from HEC Paris, Team A2. No right or wrong answers, and nothing is being sold.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A2F'/%3E%3Cpath d='M8 17l8-7 8 7v8H8z' fill='%23F4EFE6'/%3E%3C/svg%3E">
+<style>
+:root{
+  --cream:#F4EFE6; --card:#FFFFFF; --line:#E6DDCF;
+  --green:#1E3A2F; --green2:#2C4A3E; --pale:#DCE4DE; --sage:#B9C7BE;
+  --orange:#C2643A; --muted:#6B6B63; --beige:#E8DCC8;
+  --orange-text:#A8532C; /* small orange text only: passes 4.5:1 on cream and white */
+  --serif:Georgia,"Times New Roman",Times,serif;
+  --sans:Calibri,Carlito,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:14px;
+  --shadow:0 1px 2px rgba(30,58,47,.05),0 6px 20px rgba(30,58,47,.07);
+  --rail:#C9A24A;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--green);font-family:var(--sans);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:10;background:var(--cream);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top-in{max-width:480px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;min-height:72px}
+.progress{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.dots{display:flex;align-items:center}
+.dot{width:10px;height:10px;margin-right:7px;border-radius:5px;border:2px solid var(--sage);transition:width .25s ease,background-color .25s ease}
+.dot.done{background:var(--sage)}
+.dot.now{width:26px;background:var(--green);border-color:var(--green)}
+.step{margin-top:5px;font-size:18px;line-height:1.2;color:var(--muted);white-space:nowrap}
+.lang{display:flex;flex:none;margin-left:12px;border:2px solid var(--green);border-radius:999px;overflow:hidden;background:#fff}
+.lang button{min-width:56px;min-height:52px;padding:0 12px;border:0;background:transparent;font-weight:700;font-size:18px;letter-spacing:.05em;color:var(--green);cursor:pointer}
+.lang button+button{border-left:2px solid var(--green)}
+.lang button[aria-pressed="true"]{background:var(--green);color:#fff}
+.lang button:focus-visible{outline:3px solid var(--orange);outline-offset:-5px}
+
+/* Page */
+.wrap{max-width:480px;margin:0 auto;padding:0 16px calc(14px + env(safe-area-inset-bottom));min-height:calc(100vh - 74px);min-height:calc(100dvh - 74px);display:flex;flex-direction:column}
+.screen{flex:1 0 auto;padding:22px 0 8px}
+.screen.enter{animation:enter .34s cubic-bezier(.2,.7,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.label{display:block;margin:0 0 8px;font-weight:700;font-size:18px;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-text);text-wrap:balance}
+h1,h2{font-family:var(--serif);font-weight:400;color:var(--green);margin:0}
+h1{font-size:31px;line-height:1.18;margin-bottom:14px}
+h1:focus{outline:none}
+h2{font-size:24px;line-height:1.22;margin-bottom:10px}
+p{margin:0 0 14px}
+.lead{font-size:19px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:0 0 16px}
+.card > :last-child{margin-bottom:0}
+.figure{padding:0;overflow:hidden;margin-bottom:18px}
+.figure svg{display:block;width:100%;height:auto}
+
+.ticks{list-style:none;padding:0;margin:0 0 4px}
+.ticks li{display:flex;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.ticks li:first-child{border-top:0}
+
+.cb{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;margin-right:12px;border-radius:50%;background:var(--green);color:#fff}
+.cb svg{width:16px;height:16px}
+.ticks .cb{background:var(--pale);color:var(--green);margin-top:-1px}
+
+.story{margin:0 0 18px;padding:16px 18px;background:var(--beige);border-radius:var(--r);font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.42;color:var(--green)}
+.offer{border-top:4px solid var(--green2)}
+.story p{margin:0}
+.story .by{display:block;margin-top:8px;font-family:var(--sans);font-style:normal;font-weight:600;font-size:18px}
+
+/* Visit: what happens during the visit */
+.steps-box{margin:0 0 10px;padding:16px 12px 16px;background:var(--pale);border-radius:var(--r)}
+.steps-box .q-title{margin:0 4px 14px}
+.steps{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;text-align:center}
+.steps::before{content:"";position:absolute;top:30px;left:16.7%;right:16.7%;border-top:2px dashed var(--sage)}
+.steps li{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.steps .ic{position:relative;display:grid;place-items:center;width:60px;height:60px;margin-bottom:8px;border-radius:50%;background:#fff;border:2px solid var(--sage)}
+.steps .ic svg{width:40px;height:40px}
+.steps .num{position:absolute;top:-6px;left:-10px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:18px;line-height:1}
+.nothing-day{margin:0 0 4px;color:var(--muted)}
+
+/* Buttons */
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:12px 20px;border-radius:12px;border:2px solid transparent;font-family:var(--sans);font-weight:700;font-size:19px;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s ease,filter .15s ease,background-color .15s ease}
+.btn:active{transform:scale(.985)}
+.btn svg{flex:none;width:22px;height:22px}
+.btn > svg:first-child{margin-right:10px}
+.btn > span + svg{margin-left:10px}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-next{background:var(--green);color:#fff}
+.btn-outline{background:#fff;color:var(--green);border-color:var(--green)}
+.btn-text{background:transparent;color:var(--green);font-weight:600}
+.btn-text span{text-decoration:underline;text-underline-offset:4px}
+.btn-big{min-height:64px;font-size:20px}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--green)}
+.btn.is-off{background:#fff;color:var(--green);border-color:var(--sage)}
+.btn-outline.is-on{background:var(--green);color:#fff;border-color:var(--green)}
+@media (hover:hover){.btn-primary:hover,.btn-next:hover{filter:brightness(.93)}.btn-outline:hover,.btn.is-off:hover{background:var(--pale)}}
+.choice{display:grid;grid-gap:12px;margin-top:12px}
+.nav{display:grid;grid-gap:10px;margin-top:28px}
+
+/* Questions */
+.q{margin:24px 0 0;scroll-margin-top:90px}
+.q-title{display:block;margin:0 0 4px;font-weight:700;font-size:19px;line-height:1.35;color:var(--green)}
+.q-hint{margin:0 0 4px;color:var(--muted)}
+.q.missing{border-left:4px solid var(--orange);padding-left:8px}
+.need{margin:0 0 4px;padding:12px 14px;background:var(--beige);border-left:5px solid var(--orange);border-radius:10px;font-weight:600}
+.opts{display:grid;grid-gap:10px;margin-top:12px}
+.opt{display:flex;align-items:center;width:100%;min-height:58px;padding:12px 16px;background:#fff;border:2px solid var(--line);border-radius:12px;font-size:18px;line-height:1.35;color:var(--green);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease,border-color .15s ease}
+.opt .mk{flex:none;display:grid;place-items:center;width:28px;height:28px;margin-right:14px;border:2px solid var(--green);border-radius:7px;background:#fff;color:#fff}
+.opt.radio .mk{border-radius:50%}
+.opt .mk svg{width:18px;height:18px;opacity:0}
+.opt[aria-pressed="true"]{background:var(--pale);border-color:var(--green)}
+.opt[aria-pressed="true"] .mk{background:var(--green)}
+.opt[aria-pressed="true"] .mk svg{opacity:1}
+@media (hover:hover){.opt:hover{border-color:var(--sage)}.opt[aria-pressed="true"]:hover{border-color:var(--green)}}
+.thanks{display:flex;align-items:flex-start;margin:20px 0 0;padding:14px 16px;background:var(--pale);border-radius:var(--r);font-weight:600}
+textarea{display:block;width:100%;min-height:96px;margin-top:8px;padding:12px 14px;border:2px solid var(--sage);border-radius:12px;background:#fff;font-family:var(--sans);font-size:18px;line-height:1.4;color:var(--green);resize:vertical}
+textarea::placeholder{color:var(--muted);opacity:1}
+textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--pale)}
+
+/* Boxes */
+.box-head{display:flex;align-items:center;margin-bottom:4px}
+.badge{flex:none;display:grid;place-items:center;width:54px;height:54px;margin-right:14px;border-radius:50%;background:var(--pale)}
+.badge svg{width:32px;height:32px}
+.box-head .label{margin-bottom:2px}
+.box-head h2{margin:0}
+.items{list-style:none;padding:0;margin:12px 0 14px}
+.items li{display:flex;align-items:center;padding:10px 0;border-top:1px solid var(--line);line-height:1.35}
+.items li svg{flex:none;width:54px;height:54px;margin-right:14px;border-radius:12px;background:var(--cream)}
+.price{margin:0 0 10px;padding:12px 14px;background:var(--beige);border-radius:10px;font-weight:700;font-size:19px}
+.aid{margin:0 0 10px;padding:12px 14px;background:var(--pale);border-radius:10px}
+.one{display:flex;align-items:center;margin:0;font-weight:600;color:var(--green2)}
+.one .cb{width:24px;height:24px;margin-right:10px}
+.one .cb svg{width:14px;height:14px}
+.fine{margin:-4px 0 0;font-size:18px;color:var(--muted)}
+
+/* Night Box hallway, before and after */
+.ba{display:grid;grid-gap:10px;margin:14px 0 0}
+.ba figure{position:relative;margin:0}
+.ba svg{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.ba-tag{position:absolute;top:8px;left:8px;padding:2px 10px;border-radius:999px;background:#fff;color:var(--green);font-weight:700;font-size:18px;line-height:1.3}
+.night-q{margin:0 -6px}
+.night-q .q-title{padding:0 6px}
+@media (min-width:420px){.ba{grid-template-columns:1fr 1fr}}
+
+/* Bathrooms */
+.bath-head{display:flex;align-items:center;margin-bottom:12px}
+.tag{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;margin-right:12px;border-radius:50%;background:var(--green);color:#fff;font-family:var(--serif);font-size:21px;line-height:1}
+.bath-head h2{margin:0}
+.bath{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.bath .rail{fill:var(--rail);transition:fill .25s ease}
+.bath .grain{display:none}
+.bath[data-finish="oak"] .grain{display:inline}
+.bath[data-finish="oak"] .sheen{display:none}
+.cap{margin:10px 0 0;color:var(--muted)}
+.bath-card{padding:14px 12px 16px}
+.scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:6px;margin-top:10px}
+.scale button{min-width:0;min-height:56px;padding:8px 3px;border:2px solid var(--sage);border-radius:12px;background:#fff;font-weight:600;font-size:18px;line-height:1.2;color:var(--green);cursor:pointer;overflow-wrap:normal;word-break:normal;-webkit-tap-highlight-color:transparent}
+.scale button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;margin-top:10px}
+.sw{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:94px;padding:12px 4px 10px;border:2px solid var(--sage);border-radius:12px;background:#fff;font-weight:600;font-size:18px;line-height:1.2;color:var(--green);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sw .chip{position:relative;overflow:hidden;display:block;width:40px;height:40px;margin-bottom:8px;border-radius:50%;border:2px solid rgba(30,58,47,.35)}
+.sw .chip svg{position:absolute;top:0;left:0;width:100%;height:100%}
+.sw[aria-pressed="true"]{border-color:var(--green);background:var(--pale)}
+.sw[aria-pressed="true"] .chip{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--green)}
+.finish-now{margin:10px 0 0;color:var(--muted)}
+
+/* Summary */
+.sum{list-style:none;margin:0;padding:0}
+.sum li{padding:11px 0;border-top:1px solid var(--line)}
+.sum li:first-child{border-top:0;padding-top:0}
+.sum li:last-child{padding-bottom:0}
+.sum .k{display:block;color:var(--muted);line-height:1.35}
+.sum .v{display:block;font-weight:700;overflow-wrap:anywhere}
+.to{margin:2px 0 6px;color:var(--muted);text-align:center}
+.nav .thanks{margin:0 0 6px}
+
+.foot{margin-top:28px;padding:16px 4px 4px;border-top:1px solid var(--line);font-size:18px;line-height:1.45;color:var(--muted);text-align:center}
+
+@media (max-width:369px){
+  .scale{grid-gap:4px}
+  .scale button{padding:8px 1px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="progress" id="progress"></div>
+    <div class="lang" role="group" id="lang"></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <noscript><p style="padding:24px 0">This prototype needs JavaScript. / Ce prototype a besoin de JavaScript.</p></noscript>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     All interface text lives here. French uses vouvoiement.
+     ------------------------------------------------------------------ */
+  var I18N = {
+    en: {
+      docTitle: 'Home Adaptation · Team A2 test',
+      langLabel: 'Language',
+      step: 'Step {n} of {t}',
+      langLine: 'Language',
+      langName: 'English',
+      timeLine: 'Time',
+      colon: ': ',
+      listSep: '; ',
+      next: 'Next',
+      back: 'Back',
+      start: 'Start',
+      seeAnswers: 'See my answers',
+      need1: 'Please answer the question above to continue.',
+      needN: 'Please answer each question above to continue.',
+      multi: 'Choose as many as you like.',
+      footer: 'Student prototype · HEC Paris · Design & New Product Development · Team A2. No data is stored; answers are only sent if you tap Send.',
+
+      w_label: 'Home\u00A0Adaptation\u00A0· HEC\u00A0Paris',
+      w_title: 'Help us test an idea.',
+      w_alt: 'A small house with a green roof and a plant by the door.',
+      w_p1: 'We are a team of students at HEC Paris. This prototype takes about 4 minutes.',
+      w_b1: 'There are no right or wrong answers.',
+      w_b2: 'Nothing is being sold.',
+
+      v_label: 'The free visit',
+      v_title: 'Meet Monique, 72',
+      v_alt: 'Monique, with short white hair and a cardigan, feeling her way along her dark hallway at night.',
+      v_persona: 'Monique lives alone. She loves her home, and she wants it to look like her home, not a hospital.',
+      v_story: 'Last winter, Monique slipped in the shower. She was fine, and she told no one.',
+      v_offerLabel: 'The offer',
+      v_offerTitle_safety: 'A free fall-prevention visit',
+      v_offerTitle_home: 'A free home refresh visit',
+      v_offerBody_safety: 'An adviser walks through your home with you, room by room, including your night-time routes, and checks for fall risks.',
+      v_offerBody_home: 'An adviser walks through your home with you, room by room, including your night-time routes, and suggests small changes that keep it looking like your home.',
+      v_offerEnd: 'Nothing to buy during the visit.',
+      st_title: 'What happens during the visit',
+      st_1: 'An adviser comes for about an hour',
+      st_2: 'You walk your night route together',
+      st_3: 'You keep a one-page plan, room by room',
+      st_note: 'Nothing is installed that day. Nothing is sold.',
+      v_ask: 'If this were offered to you, or to your parent, what would you do?',
+      v_book: 'Book my free visit',
+      v_notnow: 'Not now',
+      v_thanks: 'Thank you. This is a prototype, so no visit is booked.',
+      v_whyYes: 'What made you say yes?',
+      v_whatWould: 'What would make you say yes?',
+      r_slip: 'After a small slip or near-fall',
+      r_doctor: 'A doctor’s remark',
+      r_grandchild: 'A grandchild’s visit',
+      r_renovation: 'A renovation already planned',
+      r_winter: 'The start of winter, dark evenings',
+      r_children: 'If my children asked',
+      r_nothing: 'Nothing would',
+      r_nothing_yes: 'Nothing in particular',
+      v_other: 'Anything else?',
+      v_otherPh: 'Optional, a few words',
+
+      b_label: 'The room boxes',
+      b_title: 'Small changes, room by room',
+      b_intro: 'After the visit, the small changes come as two boxes.',
+      nb_label: 'For your nights',
+      nb_name: 'Night Box',
+      nb_i1: 'Motion-sensor night lights from bed to bathroom',
+      nb_i2: 'Non-slip strips in the hallway',
+      nb_price: 'From about €190, installed',
+      bb_label: 'For your bathroom',
+      bb_name: 'Bathroom Box',
+      bb_i1: 'A towel rail that is a grab bar, in brass, oak or black',
+      bb_i2: 'A non-slip shower floor',
+      bb_i3: 'A fold-down shower seat',
+      bb_price: 'From about €590, installed',
+      bb_aid: 'MaPrimeAdapt’ may cover 50–70% for eligible households.',
+      oneVisit: 'Installed in one visit.',
+      b_note: 'Indicative prices for this prototype.',
+      b_ask: 'Which box would you start with?',
+      b_neither: 'Neither',
+
+      t_label: 'Two bathrooms',
+      t_title: 'Which bathroom looks like home?',
+      t_intro: 'This is the same bathroom, drawn twice. Only the bar next to the shower changes.',
+      t_a: 'Bathroom A',
+      t_b: 'Bathroom B',
+      t_aAlt: 'Bathroom A: a shower, a sink and a plain white grab bar on the wall next to the shower.',
+      t_bAlt: 'Bathroom B: the same bathroom, with a towel rail and a towel in the same spot.',
+      t_aCap: 'A white grab bar next to the shower.',
+      t_bCap: 'A towel rail next to the shower. It is also a grab bar.',
+      t_finish: 'Choose a finish',
+      t_finishNow: 'Finish: {f}',
+      f_brass: 'Brass',
+      f_oak: 'Oak',
+      f_black: 'Black',
+      t_look: '“Looks like my home”',
+      t_trust: '“I’d trust it to hold me”',
+      sc_0: 'Not really',
+      sc_1: 'Somewhat',
+      sc_2: 'Yes',
+
+      a_label: 'About you',
+      a_title: 'A little about you',
+      a_intro: 'Optional and quick. You can skip this step.',
+      a_q1: 'I am…',
+      a1_70: '70 or older',
+      a1_60: '60–69',
+      a1_child: 'The son or daughter of someone 70+',
+      a1_other: 'Other',
+      a_q2: 'I live…',
+      a2_alone: 'Alone',
+      a2_with: 'With someone',
+
+      s_label: 'Your answers',
+      s_title: 'Thank you. Here are your answers.',
+      s_intro: 'Have a look, then tap the orange button to send them to our team on WhatsApp. You will see the message before it goes.',
+      s_toTeam: 'The message goes to our student team.',
+      s_toPick: 'WhatsApp will let you choose who to send it to.',
+      s_send: 'Send my answers on WhatsApp',
+      s_sent: 'WhatsApp should open with your answers ready. Just press send there. Thank you.',
+      s_restart: 'Start again',
+      s_restartQ: 'Clear all your answers and start again?',
+      s_visit: 'Free visit',
+      sv_book: 'Yes, I’d book it',
+      sv_notnow: 'Not now',
+      s_whyYes: 'Reasons for yes',
+      s_whatWould: 'What would make it a yes',
+      s_other: 'Anything else',
+      s_box: 'Box to start with',
+      s_aLook: 'Bathroom A · looks like my home',
+      s_aTrust: 'Bathroom A · I’d trust it to hold me',
+      s_bLook: 'Bathroom B · looks like my home',
+      s_bTrust: 'Bathroom B · I’d trust it to hold me',
+      s_finish: 'Towel rail finish',
+      s_default: '(default, not changed)',
+      s_age: 'I am',
+      s_live: 'I live',
+      s_na: 'Not answered',
+      s_skip: 'Skipped',
+
+      h_title: 'Who would you most like to hear about this from?',
+      h_intro: 'Imagine someone told you about this free visit. Choose one answer.',
+      who_doctor: 'My doctor',
+      who_pharmacist: 'My pharmacist',
+      who_children: 'My children',
+      who_mutuelle: 'My mutuelle (health insurer)',
+      who_friend: 'A friend or neighbour',
+      who_club: 'A local seniors’ club',
+      who_none: 'No one, I’d decide myself',
+
+      ba_before: 'Before',
+      ba_after: 'After',
+      ba_beforeAlt: 'Before: the hallway at night, dark, with the edge of a rug, the bedroom door on the left and the bathroom door at the far end.',
+      ba_afterAlt: 'After: the same hallway with small motion-sensor lights along the floor, making a soft warm path from the bedroom to the bathroom.',
+      nb_ask: 'Would you want this in your home?',
+
+      t_quote: '“My home should look like my home, not like a hospital.”',
+      t_quoteBy: '— Monique, 72',
+
+      s_version: 'Version shown',
+      ver_safety: 'Safety',
+      ver_home: 'Home',
+      s_who: 'Would like to hear it from',
+      s_night: 'Night Box hallway · would want it',
+      s_order: 'Order shown',
+      ord_ab: 'A first',
+      ord_ba: 'B first'
+    },
+
+    fr: {
+      docTitle: 'Home Adaptation · test de l’équipe A2',
+      langLabel: 'Langue',
+      step: 'Étape {n} sur {t}',
+      langLine: 'Langue',
+      langName: 'français',
+      timeLine: 'Date',
+      colon: ' : ',
+      listSep: ' ; ',
+      next: 'Suivant',
+      back: 'Retour',
+      start: 'Commencer',
+      seeAnswers: 'Voir mes réponses',
+      need1: 'Il manque votre réponse à la question juste au-dessus.',
+      needN: 'Il manque encore quelques réponses juste au-dessus.',
+      multi: 'Vous pouvez en choisir plusieurs.',
+      footer: 'Prototype étudiant · HEC Paris · Design & New Product Development · Équipe A2. Rien n’est enregistré : vos réponses ne partent que si vous appuyez sur Envoyer.',
+
+      w_label: 'Home\u00A0Adaptation\u00A0· HEC\u00A0Paris',
+      w_title: 'Aidez-nous à tester une idée.',
+      w_alt: 'Une petite maison au toit vert, avec une plante près de la porte.',
+      w_p1: 'Nous sommes des étudiants d’HEC Paris. Cela vous prendra environ quatre minutes.',
+      w_b1: 'Il n’y a ni bonne ni mauvaise réponse.',
+      w_b2: 'Nous n’avons rien à vous vendre.',
+
+      v_label: 'La visite gratuite',
+      v_title: 'Voici Monique, 72 ans',
+      v_alt: 'Monique, cheveux blancs courts et gilet, avance à tâtons dans son couloir sombre, la nuit.',
+      v_persona: 'Monique vit seule. Elle aime son intérieur et ne veut surtout pas qu’il ressemble à une chambre d’hôpital.',
+      v_story: 'L’hiver dernier, Monique a glissé dans sa douche. Plus de peur que de mal, et elle n’en a parlé à personne.',
+      v_offerLabel: 'La proposition',
+      v_offerTitle_safety: 'Une visite gratuite de prévention des chutes',
+      v_offerTitle_home: 'Une visite gratuite pour repenser votre intérieur',
+      v_offerBody_safety: 'Un conseiller vient chez vous et fait le tour avec vous, pièce par pièce, sans oublier le chemin que vous faites la nuit. Il repère avec vous ce qui pourrait provoquer une chute.',
+      v_offerBody_home: 'Un conseiller vient chez vous et fait le tour avec vous, pièce par pièce, sans oublier le chemin que vous faites la nuit. Il vous propose de petits changements, pour que votre intérieur reste le vôtre.',
+      v_offerEnd: 'Rien à acheter pendant la visite.',
+      st_title: 'Comment se passe la visite',
+      st_1: 'Un conseiller vient pendant une heure environ',
+      st_2: 'Vous refaites ensemble votre trajet de nuit',
+      st_3: 'Vous gardez un plan d’une page, pièce par pièce',
+      st_note: 'Rien n’est installé ce jour-là. Rien n’est vendu.',
+      v_ask: 'Si l’on vous proposait cette visite, à vous ou à l’un de vos parents, que feriez-vous ?',
+      v_book: 'Je réserve ma visite gratuite',
+      v_notnow: 'Pas pour l’instant',
+      v_thanks: 'Merci ! Ce n’est qu’un prototype : aucune visite n’a été réservée.',
+      v_whyYes: 'Qu’est-ce qui vous a donné envie de dire oui ?',
+      v_whatWould: 'Qu’est-ce qui pourrait vous décider ?',
+      r_slip: 'Une petite glissade ou une chute évitée de justesse',
+      r_doctor: 'Une remarque de mon médecin',
+      r_grandchild: 'La visite de mes petits-enfants',
+      r_renovation: 'Des travaux déjà prévus',
+      r_winter: 'L’arrivée de l’hiver, quand la nuit tombe tôt',
+      r_children: 'Si mes enfants me le demandaient',
+      r_nothing: 'Rien ne me ferait changer d’avis',
+      r_nothing_yes: 'Rien de particulier',
+      v_other: 'Autre chose à nous dire ?',
+      v_otherPh: 'Si vous le souhaitez, en quelques mots',
+
+      b_label: 'Les box',
+      b_title: 'De petits changements, pièce par pièce',
+      b_intro: 'Après la visite, nous vous proposons deux box.',
+      nb_label: 'Pour vos nuits',
+      nb_name: 'Box Nuit',
+      nb_i1: 'Des veilleuses qui s’allument toutes seules à votre passage, du lit à la salle de bain',
+      nb_i2: 'Des bandes antidérapantes dans le couloir',
+      nb_price: 'À partir de 190 € environ, pose comprise',
+      bb_label: 'Pour votre salle\u00A0de\u00A0bain',
+      bb_name: 'Box Salle de bain',
+      bb_i1: 'Un porte-serviettes qui sert aussi de barre d’appui, en laiton, en chêne ou noir',
+      bb_i2: 'Un sol de douche antidérapant',
+      bb_i3: 'Un siège de douche rabattable',
+      bb_price: 'À partir de 590 € environ, pose comprise',
+      bb_aid: 'L’aide MaPrimeAdapt’ peut en financer 50 à 70 %, si vous y avez droit.',
+      oneVisit: 'Installée en une seule visite.',
+      b_note: 'Prix donnés à titre indicatif pour ce prototype.',
+      b_ask: 'Par quelle box commenceriez-vous ?',
+      b_neither: 'Aucune des deux',
+
+      t_label: 'Deux salles de bain',
+      t_title: 'Quelle salle de bain ressemble à chez vous ?',
+      t_intro: 'C’est la même salle de bain, dessinée deux fois. Seule la barre à côté de la douche change.',
+      t_a: 'Salle de bain A',
+      t_b: 'Salle de bain B',
+      t_aAlt: 'Salle de bain A : une douche, un lavabo et une barre d’appui blanche toute simple au mur, à côté de la douche.',
+      t_bAlt: 'Salle de bain B : la même salle de bain, avec au même endroit un porte-serviettes et sa serviette.',
+      t_aCap: 'Une barre d’appui blanche à côté de la douche.',
+      t_bCap: 'Un porte-serviettes à côté de la douche, qui sert aussi de barre d’appui.',
+      t_finish: 'Choisissez une finition',
+      t_finishNow: 'Finition choisie : {f}',
+      f_brass: 'Laiton',
+      f_oak: 'Chêne',
+      f_black: 'Noir',
+      t_look: '« Ça ressemble à chez moi »',
+      t_trust: '« Je m’y tiendrais sans crainte »',
+      sc_0: 'Pas vraiment',
+      sc_1: 'Un peu',
+      sc_2: 'Oui',
+
+      a_label: 'À propos de vous',
+      a_title: 'Un mot sur vous',
+      a_intro: 'C’est facultatif et très rapide. Vous pouvez aussi passer cette étape.',
+      a_q1: 'Qui êtes-vous ?',
+      a1_70: 'J’ai 70 ans ou plus',
+      a1_60: 'J’ai entre 60 et 69 ans',
+      a1_child: 'Mon père ou ma mère a 70 ans ou plus',
+      a1_other: 'Autre situation',
+      a_q2: 'Quelqu’un vit-il avec vous ?',
+      a2_alone: 'Non, personne',
+      a2_with: 'Oui, quelqu’un vit avec moi',
+
+      s_label: 'Vos réponses',
+      s_title: 'Merci ! Voici vos réponses.',
+      s_intro: 'Jetez-y un œil, puis appuyez sur le bouton orange pour les envoyer à notre équipe par WhatsApp. Vous verrez le message avant de l’envoyer.',
+      s_toTeam: 'Le message arrivera directement à notre équipe.',
+      s_toPick: 'WhatsApp vous demandera à qui l’envoyer.',
+      s_send: 'Envoyer mes réponses par WhatsApp',
+      s_sent: 'WhatsApp va s’ouvrir avec vos réponses déjà écrites. Il ne vous reste plus qu’à envoyer le message. Merci !',
+      s_restart: 'Recommencer',
+      s_restartQ: 'Effacer toutes vos réponses et recommencer ?',
+      s_visit: 'Visite gratuite',
+      sv_book: 'Oui, je la réserverais',
+      sv_notnow: 'Pas pour l’instant',
+      s_whyYes: 'Pourquoi oui',
+      s_whatWould: 'Ce qui pourrait vous décider',
+      s_other: 'Autre chose',
+      s_box: 'Box choisie en premier',
+      s_aLook: 'Salle de bain A · ça ressemble à chez moi',
+      s_aTrust: 'Salle de bain A · je m’y tiendrais sans crainte',
+      s_bLook: 'Salle de bain B · ça ressemble à chez moi',
+      s_bTrust: 'Salle de bain B · je m’y tiendrais sans crainte',
+      s_finish: 'Finition du porte-serviettes',
+      s_default: '(laissée par défaut)',
+      s_age: 'Qui répond',
+      s_live: 'Quelqu’un vit avec vous',
+      s_na: 'Sans réponse',
+      s_skip: 'Question passée',
+
+      h_title: 'Par qui aimeriez-vous le plus en entendre parler ?',
+      h_intro: 'Imaginez qu’on vous parle de cette visite gratuite. Choisissez une seule réponse.',
+      who_doctor: 'Mon médecin',
+      who_pharmacist: 'Mon pharmacien',
+      who_children: 'Mes enfants',
+      who_mutuelle: 'Ma mutuelle',
+      who_friend: 'Un ami ou un voisin',
+      who_club: 'Un club seniors près de chez moi',
+      who_none: 'Personne, je déciderais seul(e)',
+
+      ba_before: 'Avant',
+      ba_after: 'Après',
+      ba_beforeAlt: 'Avant : le couloir la nuit, dans le noir, avec le bord d’un tapis, la porte de la chambre à gauche et celle de la salle de bain au fond.',
+      ba_afterAlt: 'Après : le même couloir, avec de petites veilleuses à détecteur de mouvement le long du sol, qui tracent un chemin de lumière douce de la chambre à la salle de bain.',
+      nb_ask: 'Voudriez-vous la même chose chez vous ?',
+
+      t_quote: '« Ma maison doit ressembler à ma maison, pas à un hôpital. »',
+      t_quoteBy: '— Monique, 72 ans',
+
+      s_version: 'Version présentée',
+      ver_safety: 'Sécurité',
+      ver_home: 'Maison',
+      s_who: 'Aimerait en entendre parler par',
+      s_night: 'Couloir Box Nuit · voudrait la même chose',
+      s_order: 'Ordre présenté',
+      ord_ab: 'A d’abord',
+      ord_ba: 'B d’abord'
+    }
+  };
+
+  // French typography: non-breaking space before ? ! : ; % € » and after «
+  Object.keys(I18N.fr).forEach(function (k) {
+    I18N.fr[k] = I18N.fr[k].replace(/ ([?!:;%€»])/g, '\u00A0$1').replace(/« /g, '«\u00A0');
+  });
+
+  // Keep hyphenated words (room-by-room, commenceriez-vous) and ranges (50–70%) on one line.
+  ['en', 'fr'].forEach(function (l) {
+    Object.keys(I18N[l]).forEach(function (k) {
+      I18N[l][k] = I18N[l][k].replace(/([A-Za-zÀ-ÿ’])-([A-Za-zÀ-ÿ])/g, '$1-\u2060$2').replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2');
+    });
+  });
+
+  var FINISH = { brass: '#C9A24A', oak: '#B98A5E', black: '#2B2B2B' };
+  // Swatch details: a highlight so brass reads as polished metal, grain lines so oak reads as wood.
+  var CHIP_DETAIL = {
+    brass: '<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><ellipse cx="12" cy="11" rx="6.5" ry="3.2" transform="rotate(-35 12 11)" fill="#FFFFFF" fill-opacity=".75"/><circle cx="25" cy="25.5" r="1.7" fill="#FFFFFF" fill-opacity=".45"/></svg>',
+    oak: '<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><g fill="none" stroke="#7A5634" stroke-width="1.2" stroke-linecap="round" stroke-opacity=".85"><path d="M2 11.5c8-2.5 18 2 32-1"/><path d="M1 18.5c9 2 19-2.5 34 .5"/><path d="M3 26c8-1.5 17 2 30-.5"/></g></svg>',
+    black: ''
+  };
+  var REASONS = ['slip', 'doctor', 'grandchild', 'renovation', 'winter', 'children', 'nothing'];
+  var RATES = ['aLook', 'aTrust', 'bLook', 'bTrust'];
+  var WHO = ['doctor', 'pharmacist', 'children', 'mutuelle', 'friend', 'club', 'none'];
+  var SCREEN_IDS = ['welcome', 'visit', 'who', 'boxes', 'baths', 'about', 'summary'];
+  var TOTAL = SCREEN_IDS.length;
+
+  /* ------------------------------------------------------------------
+     URL parameters: ?to=33612345678 (digits only), ?lang=fr, and the A/B tests below
+     ------------------------------------------------------------------ */
+  var params = { get: function () { return null; } };
+  try { params = new URLSearchParams(window.location.search); } catch (e) {}
+  var TO = String(params.get('to') || '').replace(/\D/g, '').replace(/^00/, '');
+  if (TO.length < 7 || TO.length > 15) TO = '';
+  var startLang = /^fr/i.test(params.get('lang') || '') ? 'fr' : 'en';
+
+  /* A/B tests, assigned once per tester (50/50) unless the link sets them:
+     ?v=safety or ?v=home  -> framing of the visit offer
+     ?o=ab or ?o=ba        -> which bathroom is shown first
+     Both are written back into the address bar at start, so Back, Start again
+     and even a page reload keep the same version and order. */
+  var VARIANT = String(params.get('v') || '').toLowerCase();
+  if (VARIANT !== 'safety' && VARIANT !== 'home') VARIANT = Math.random() < 0.5 ? 'safety' : 'home';
+  var ORDER = String(params.get('o') || '').toLowerCase();
+  if (ORDER !== 'ab' && ORDER !== 'ba') ORDER = Math.random() < 0.5 ? 'ab' : 'ba';
+
+  /* ------------------------------------------------------------------
+     State: kept in memory only. Nothing is stored in the browser.
+     ------------------------------------------------------------------ */
+  function fresh(lang) {
+    return {
+      lang: lang, screen: 0,
+      visit: null, reasons: [], other: '',
+      who: null,
+      box: null,
+      rate: { night: null, aLook: null, aTrust: null, bLook: null, bTrust: null },
+      finish: 'brass', finishTouched: false,
+      age: null, live: null,
+      showNeed: false, sent: false
+    };
+  }
+  var state = fresh(startLang);
+
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function t(k, vars) {
+    var d = I18N[state.lang] || I18N.en;
+    var s = d[k] != null ? d[k] : (I18N.en[k] != null ? I18N.en[k] : k);
+    if (vars) Object.keys(vars).forEach(function (v) { s = s.split('{' + v + '}').join(vars[v]); });
+    return s;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  // Free text: drop control and direction-override characters, collapse spaces, cap length.
+  function cleanText(s) {
+    return String(s || '')
+      .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 300);
+  }
+
+  /* ------------------------------------------------------------------
+     Icons and illustrations (flat, palette fills, thin dark outlines)
+     ------------------------------------------------------------------ */
+  var S = ' stroke="#1E3A2F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"';
+  var S1 = ' stroke="#1E3A2F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"';
+
+  var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CB = '<span class="cb" aria-hidden="true">' + CHECK + '</span>';
+  var ARROW_R = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ARROW_L = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CHAT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 10.5h7M8.5 13.8h4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+  var IC = {
+    moon: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M29 8a16 16 0 1 0 12 26A13 13 0 0 1 29 8z" fill="#2C4A3E"' + S + '/><circle cx="36" cy="13" r="1.8" fill="#C2643A"/><circle cx="41" cy="21" r="1.2" fill="#C2643A"/></svg>',
+    drop: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 7c6 9 13 15.5 13 23a13 13 0 0 1-26 0c0-7.5 7-14 13-23z" fill="#2C4A3E"' + S + '/><path d="M18 31a6.5 6.5 0 0 0 5 6" fill="none" stroke="#DCE4DE" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    light: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="14" y="8" width="15" height="21" rx="4" fill="#DCE4DE"' + S + '/>' +
+      '<circle cx="21.5" cy="15.5" r="2.4" fill="#1E3A2F"/>' +
+      '<path d="M16 29h11l-1.6 4h-7.8z" fill="#E8DCC8"' + S + '/>' +
+      '<path d="M21.5 36.5v5M14.5 35.5l-3 4M28.5 35.5l3 4" stroke="#C2643A" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M33 12.5a7 7 0 0 1 0 10M37 9.5a11 11 0 0 1 0 16" fill="none" stroke="#1E3A2F" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    strips: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M7 38L14 11h20l7 27z" fill="#E8DCC8"' + S + '/>' +
+      '<path d="M14.5 18h19M12.5 25.5h23M10.5 33h27" stroke="#2C4A3E" stroke-width="3.2" stroke-linecap="round"/></svg>',
+    rail: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="7" y="12" width="6" height="11" rx="3" fill="#B08D57"' + S1 + '/>' +
+      '<rect x="35" y="12" width="6" height="11" rx="3" fill="#B08D57"' + S1 + '/>' +
+      '<rect x="4.5" y="15" width="39" height="5" rx="2.5" fill="#B08D57"' + S1 + '/>' +
+      '<path d="M17 14.5Q24 11.5 31 14.5V39Q24 40.5 17 39z" fill="#FFFFFF"' + S + '/>' +
+      '<path d="M17 33.5Q24 35 31 33.5" fill="none" stroke="#C2643A" stroke-width="2.2"/></svg>',
+    floor: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<path d="M11 6v7.5h9" fill="none" stroke="#6B6B63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M16 14h12l-2 4h-8z" fill="#FFFFFF"' + S + '/>' +
+      '<path d="M19 22v3.5M22 23.5v3.5M25 22v3.5" stroke="#6B6B63" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<rect x="5" y="31" width="38" height="9" rx="2" fill="#DCE4DE"' + S + '/>' +
+      '<g fill="#1E3A2F"><circle cx="10" cy="35.5" r="1.1"/><circle cx="15" cy="35.5" r="1.1"/><circle cx="20" cy="35.5" r="1.1"/><circle cx="25" cy="35.5" r="1.1"/><circle cx="30" cy="35.5" r="1.1"/><circle cx="35" cy="35.5" r="1.1"/><circle cx="40" cy="35.5" r="1.1"/></g></svg>',
+    seat: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="6" y="6" width="6" height="36" fill="#DCE4DE"' + S + '/>' +
+      '<rect x="12" y="23" width="26" height="5" rx="2" fill="#B9C7BE"' + S + '/>' +
+      '<path d="M12.5 37L31 28" fill="none" stroke="#1E3A2F" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="13" cy="25.5" r="2.2" fill="#FFFFFF"' + S + '/>' +
+      '<path d="M37 18A15 15 0 0 0 20 8.5" fill="none" stroke="#C2643A" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<path d="M20 8.5l4-2.2M20 8.5l3 3.3" fill="none" stroke="#C2643A" stroke-width="1.8" stroke-linecap="round"/></svg>'
+  };
+
+  // Visit strip icons
+  IC.adviser = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+    '<path d="M7 45c0-9 6.5-15 15-15s15 6 15 15z" fill="#2C4A3E"' + S + '/>' +
+    '<path d="M18 30.5l4 5.5 4-5.5" fill="#F4EFE6"' + S1 + '/>' +
+    '<circle cx="22" cy="20" r="7.5" fill="#E9C8AC"' + S + '/>' +
+    '<path d="M14.6 18.6c.4-5.2 4-8.2 7.6-8.2s6.9 2.7 7.3 7.8c-2.5-2.6-5.4-3.5-8.3-3.3-2.6.2-4.9 1.5-6.6 3.7z" fill="#6B6B63"' + S1 + '/>' +
+    '<circle cx="37" cy="12" r="8" fill="#FFFFFF"' + S + '/>' +
+    '<path d="M37 7.5V12l3 2" fill="none" stroke="#C2643A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  IC.route = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+    '<path d="M13 4a8.5 8.5 0 1 0 7 13.5A7 7 0 0 1 13 4z" fill="#2C4A3E"' + S1 + '/>' +
+    '<rect x="34" y="5" width="10" height="14" rx="1" fill="#F4EFE6"' + S + '/>' +
+    '<circle cx="41.5" cy="12.5" r=".9" fill="#1E3A2F"/>' +
+    '<g fill="#2C4A3E"><ellipse cx="8" cy="43" rx="2" ry="3.2" transform="rotate(45 8 43)"/><ellipse cx="15" cy="37" rx="2" ry="3.2" transform="rotate(45 15 37)"/><ellipse cx="22" cy="31" rx="2" ry="3.2" transform="rotate(45 22 31)"/><ellipse cx="29" cy="25" rx="2" ry="3.2" transform="rotate(45 29 25)"/></g>' +
+    '<g fill="#C2643A"><ellipse cx="14" cy="45" rx="2" ry="3.2" transform="rotate(45 14 45)"/><ellipse cx="21" cy="39" rx="2" ry="3.2" transform="rotate(45 21 39)"/><ellipse cx="28" cy="33" rx="2" ry="3.2" transform="rotate(45 28 33)"/><ellipse cx="35" cy="27" rx="2" ry="3.2" transform="rotate(45 35 27)"/></g></svg>';
+  IC.plan = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+    '<path d="M10 4h20l8 8v32H10z" fill="#FFFFFF"' + S + '/>' +
+    '<path d="M30 4v8h8" fill="#E8DCC8"' + S1 + '/>' +
+    '<path d="M14.5 17h19v21h-19zM24 17v21M14.5 27H24M24 30.5h9.5" fill="none" stroke="#2C4A3E" stroke-width="1.5" stroke-linejoin="round"/>' +
+    '<path d="M26.5 22.5l2.2 2.2 3.8-4.4" fill="none" stroke="#C2643A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // Night Box: the same hallway at night, before and after (motion-sensor lights along the floor).
+  function nightSVG(after) {
+    function n(x) { return Math.round(x * 10) / 10; }
+    var s = '<svg viewBox="0 0 320 180" role="img" aria-label="' + esc(t(after ? 'ba_afterAlt' : 'ba_beforeAlt')) + '">';
+    s += '<rect width="320" height="180" fill="#1E3A2F"/>';
+    s += '<path d="M0 0L130 50V120L0 180Z" fill="#2C4A3E"/>';
+    s += '<path d="M320 0L190 50V120L320 180Z" fill="#2C4A3E"/>';
+    s += '<rect x="130" y="50" width="60" height="70" fill="#2C4A3E"/>';
+    s += '<path d="M0 180L130 120H190L320 180Z" fill="#1E3A2F"/>';
+    s += '<path d="M145 120L112 180M160 120V180M175 120L208 180M28 167H292M63 151H257M91 138H229" stroke="#2C4A3E" stroke-width="1"/>';
+    s += '<path d="M0 0L130 50M320 0L190 50M0 180L130 120M320 180L190 120" stroke="#6B6B63" stroke-width="1.2"/>';
+    s += '<rect x="130" y="50" width="60" height="70" fill="none" stroke="#6B6B63" stroke-width="1.2"/>';
+    // bathroom door at the far end
+    s += '<rect x="147" y="66" width="26" height="54" fill="#1E3A2F" stroke="#6B6B63" stroke-width="1.2"/>';
+    s += '<circle cx="168" cy="94" r="1.3" fill="#E8DCC8"/>';
+    // bedroom door, open, on the left wall
+    s += '<path d="M30 54.8L75 61.4V145.4L30 166.2Z" fill="#1E3A2F" stroke="#6B6B63" stroke-width="1.2" stroke-linejoin="round"/>';
+    s += '<path d="M40 131L72 126V137L40 145Z" fill="#B9C7BE" fill-opacity=".25"/>';
+    s += '<path d="M12 52.1L30 54.8V166.2L12 174.5Z" fill="#6B6B63" stroke="#1E3A2F" stroke-width="1.2" stroke-linejoin="round"/>';
+    // picture on the right wall
+    s += '<path d="M230 60.6L260 55.4V81.2L230 81.4Z" fill="#B9C7BE" fill-opacity=".4" stroke="#6B6B63" stroke-width="1.2"/>';
+    // edge of a rug, with a lifted corner
+    s += '<path d="M92 180L108 152H212L228 180Z" fill="#C2643A" fill-opacity=".5" stroke="#1E3A2F" stroke-width="1.2" stroke-linejoin="round"/>';
+    s += '<path d="M104 159H216M100 166H220" stroke="#E8DCC8" stroke-opacity=".4" stroke-width="1.2"/>';
+    var fringe = '';
+    for (var x = 112; x <= 208; x += 6) fringe += 'M' + x + ' 152v-3';
+    s += '<path d="' + fringe + '" stroke="#E8DCC8" stroke-opacity=".55" stroke-width="1"/>';
+    s += '<path d="M204 152H212L209 145Z" fill="#E8DCC8"' + S1 + '/>';
+    if (after) {
+      // small motion-sensor lights low on the wall, each casting a soft warm pool on the floor
+      [[80, 1], [98, .82], [111, .66], [121, .54], [128, .44]].forEach(function (L) {
+        var x = L[0], k = L[1], yb = 180 - 60 * x / 130;
+        s += '<ellipse cx="' + n(x + 14 * k) + '" cy="' + n(yb + 4.5 * k) + '" rx="' + n(32 * k) + '" ry="' + n(8.5 * k) + '" fill="#C2643A" fill-opacity=".28"/>';
+        s += '<ellipse cx="' + n(x + 11 * k) + '" cy="' + n(yb + 3.5 * k) + '" rx="' + n(21 * k) + '" ry="' + n(5.5 * k) + '" fill="#E8DCC8" fill-opacity=".55"/>';
+        s += '<ellipse cx="' + n(x + 7 * k) + '" cy="' + n(yb + 2.2 * k) + '" rx="' + n(10 * k) + '" ry="' + n(2.6 * k) + '" fill="#F4EFE6" fill-opacity=".8"/>';
+        s += '<rect x="' + n(x - 3.5 * k) + '" y="' + n(yb - 7.5 * k) + '" width="' + n(7 * k) + '" height="' + n(4.5 * k) + '" rx="' + n(1.5 * k) + '" fill="#F4EFE6" stroke="#1E3A2F" stroke-width=".8"/>';
+      });
+      s += '<rect x="139" y="115" width="3" height="2.2" rx=".8" fill="#F4EFE6" stroke="#1E3A2F" stroke-width=".6"/>';
+      s += '<ellipse cx="156" cy="122" rx="20" ry="3.2" fill="#C2643A" fill-opacity=".28"/>';
+      s += '<ellipse cx="155" cy="121.6" rx="13" ry="2.2" fill="#E8DCC8" fill-opacity=".6"/>';
+    }
+    return s + '</svg>';
+  }
+
+  function homeSVG() {
+    return '<svg viewBox="0 0 340 170" role="img" aria-label="' + esc(t('w_alt')) + '">' +
+      '<rect width="340" height="170" fill="#DCE4DE"/>' +
+      '<circle cx="282" cy="40" r="15" fill="#F4EFE6"' + S + '/>' +
+      '<path d="M226 30h22M234 22h20" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect y="142" width="340" height="28" fill="#B9C7BE"/>' +
+      '<path d="M0 142H340"' + S + '/>' +
+      '<path d="M60 142V104" stroke="#6B6B63" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="92" r="21" fill="#2C4A3E"' + S + '/>' +
+      '<circle cx="270" cy="136" r="10" fill="#2C4A3E"' + S + '/>' +
+      '<circle cx="285" cy="133" r="13" fill="#2C4A3E"' + S + '/>' +
+      '<rect x="200" y="36" width="13" height="28" fill="#6B6B63"' + S + '/>' +
+      '<rect x="112" y="72" width="116" height="70" fill="#E8DCC8"' + S + '/>' +
+      '<path d="M100 76L170 30L240 76Z" fill="#2C4A3E"' + S + '/>' +
+      '<rect x="124" y="86" width="24" height="22" fill="#FFFFFF"' + S + '/>' +
+      '<path d="M136 86v22M124 97h24"' + S + '/>' +
+      '<rect x="192" y="86" width="24" height="22" fill="#FFFFFF"' + S + '/>' +
+      '<path d="M204 86v22M192 97h24"' + S + '/>' +
+      '<rect x="158" y="102" width="24" height="40" rx="2" fill="#1E3A2F"' + S + '/>' +
+      '<circle cx="177" cy="123" r="1.8" fill="#E8DCC8"/>' +
+      '<path d="M133 142l2-10h10l2 10z" fill="#C2643A"' + S + '/>' +
+      '<path d="M140 132c-6-6-7-12-5-17c5 3 6 10 5 17c1-7 5-12 10-13c0 6-4 11-10 13z" fill="#2C4A3E"' + S + '/>' +
+      '<path d="M160 142h20l16 28h-52z" fill="#F4EFE6"' + S + '/>' +
+      '</svg>';
+  }
+
+  function moniqueFigure() {
+    var skin = '#E9C8AC';
+    return '<g transform="translate(200 194)">' +
+      '<rect x="-12" y="-13" width="5.5" height="10" fill="' + skin + '"' + S + '/>' +
+      '<rect x="6.5" y="-13" width="5.5" height="10" fill="' + skin + '"' + S + '/>' +
+      '<ellipse cx="-10" cy="-3.6" rx="8.5" ry="3.8" fill="#6B6B63"' + S + '/>' +
+      '<ellipse cx="10" cy="-3.6" rx="8.5" ry="3.8" fill="#6B6B63"' + S + '/>' +
+      '<path d="M-16 -50L16 -50L20 -11Q0 -7 -20 -11Z" fill="#E8DCC8"' + S + '/>' +
+      '<rect x="-4" y="-97" width="8" height="10" fill="' + skin + '"' + S + '/>' +
+      '<path d="M14 -86C24 -84 35 -78 43 -71L39 -65C31 -71 22 -75 13 -76Z" fill="#B9C7BE"' + S + '/>' +
+      '<circle cx="44.5" cy="-67" r="3.8" fill="' + skin + '"' + S + '/>' +
+      '<path d="M-17 -88Q0 -93 17 -88L21 -46Q0 -42 -21 -46Z" fill="#B9C7BE"' + S + '/>' +
+      '<path d="M-6.5 -89.6L6.5 -89.6L0 -73Z" fill="#F4EFE6"' + S + '/>' +
+      '<path d="M0 -73L0 -44.2M-15 -60h7M8 -60h7" fill="none"' + S + '/>' +
+      '<g fill="#1E3A2F"><circle cx="-2.6" cy="-67" r="1.2"/><circle cx="-2.6" cy="-59" r="1.2"/><circle cx="-2.6" cy="-51" r="1.2"/></g>' +
+      '<path d="M-16 -87C-22 -80 -25 -67 -24 -55L-17.5 -54C-17.5 -64 -16 -73 -12 -79Z" fill="#B9C7BE"' + S + '/>' +
+      '<circle cx="-21" cy="-51" r="3.6" fill="' + skin + '"' + S + '/>' +
+      '<circle cx="0" cy="-105" r="11.5" fill="' + skin + '"' + S + '/>' +
+      '<path d="M-12.5 -102C-14.5 -109 -12 -116 -6.5 -118C-4 -121.5 2 -122 5 -119C9.5 -119.5 13.5 -115 13 -110C14.5 -107 13.8 -103 12 -100.5C11 -105 8 -107.5 3 -107.5C-2 -108.5 -7.5 -106.5 -10 -101.5Z" fill="#FFFFFF"' + S + '/>' +
+      '<path d="M-6 -113q2 -2.2 4 0M2.5 -115q2 -2.2 4 0" fill="none" stroke="#B9C7BE" stroke-width="1.1" stroke-linecap="round"/>' +
+      '<g fill="none" stroke="#1E3A2F" stroke-width="1.2"><circle cx="-4.6" cy="-104" r="3.3"/><circle cx="4.6" cy="-104" r="3.3"/><path d="M-1.3 -104.3Q0 -105.3 1.3 -104.3"/><path d="M-3 -97.8Q0 -96.6 3 -97.8" stroke-linecap="round"/></g>' +
+      '</g>';
+  }
+
+  function hallSVG() {
+    return '<svg viewBox="0 0 340 210" role="img" aria-label="' + esc(t('v_alt')) + '">' +
+      '<rect width="340" height="210" fill="#2C4A3E"/>' +
+      '<rect y="164" width="340" height="46" fill="#1E3A2F"/>' +
+      '<path d="M0 164H340" stroke="#6B6B63" stroke-width="1.5"/>' +
+      '<path d="M0 180H340M0 196H340M70 164v16M190 164v16M300 164v16M30 180v16M140 180v16M250 180v16" stroke="#2C4A3E" stroke-width="1"/>' +
+      '<path d="M104 94H156L222 210H82Z" fill="#F4EFE6" fill-opacity=".07"/>' +
+      // bedroom door, left
+      '<rect x="18" y="46" width="60" height="118" fill="#1E3A2F" stroke="#6B6B63" stroke-width="1.5"/>' +
+      '<rect x="40" y="132" width="38" height="14" rx="3" fill="#B9C7BE" fill-opacity=".35"/>' +
+      '<path d="M18 46L34 53L34 158L18 164Z" fill="#6B6B63" stroke="#1E3A2F" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<circle cx="30" cy="108" r="1.6" fill="#E8DCC8"/>' +
+      // window with moon
+      '<rect x="104" y="36" width="52" height="58" rx="2" fill="#1E3A2F" stroke="#6B6B63" stroke-width="1.5"/>' +
+      '<circle cx="143" cy="51" r="8" fill="#F4EFE6"/><circle cx="147" cy="48" r="7" fill="#1E3A2F"/>' +
+      '<g fill="#F4EFE6"><circle cx="115" cy="47" r="1"/><circle cx="122" cy="78" r=".9"/><circle cx="147" cy="82" r="1"/><circle cx="113" cy="70" r=".7"/></g>' +
+      '<path d="M130 36V94M104 65H156" stroke="#6B6B63" stroke-width="1.5"/>' +
+      '<rect x="100" y="93" width="60" height="5" rx="1.5" fill="#6B6B63" stroke="#1E3A2F" stroke-width="1"/>' +
+      // picture frame
+      '<rect x="214" y="44" width="34" height="26" fill="#B9C7BE" fill-opacity=".45" stroke="#6B6B63" stroke-width="1.5"/>' +
+      '<path d="M218 66L226 56L232 62L238 54L244 66Z" fill="#2C4A3E"/>' +
+      // bathroom door, right
+      '<rect x="264" y="46" width="60" height="118" fill="#1E3A2F" stroke="#6B6B63" stroke-width="1.5"/>' +
+      '<rect x="274" y="96" width="14" height="22" rx="2" fill="#B9C7BE" fill-opacity=".3"/>' +
+      '<path d="M324 46L308 53L308 158L324 164Z" fill="#6B6B63" stroke="#1E3A2F" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<circle cx="312" cy="108" r="1.6" fill="#E8DCC8"/>' +
+      // rug with a lifted corner
+      '<path d="M146 182L252 182L262 200L136 200Z" fill="#C2643A" fill-opacity=".55" stroke="#1E3A2F" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '<path d="M150 188H254M146 194H258" stroke="#E8DCC8" stroke-opacity=".45" stroke-width="1.2"/>' +
+      '<path d="M250 200L262 200L257 190Z" fill="#E8DCC8"' + S1 + '/>' +
+      moniqueFigure() +
+      '</svg>';
+  }
+
+  // Same bathroom for A and B. Only the bar next to the shower differs.
+  function bathSVG(v) {
+    var label = esc(t(v === 'A' ? 't_aAlt' : 't_bAlt'));
+    var s = '<svg class="bath" id="bath' + v + '" viewBox="0 0 340 230" role="img" aria-label="' + label + '"' +
+      (v === 'B' ? ' data-finish="' + state.finish + '" style="--rail:' + FINISH[state.finish] + '"' : '') + '>';
+    s += '<rect width="340" height="230" fill="#F4EFE6"/>';
+    s += '<rect y="96" width="340" height="98" fill="#DCE4DE"/>';
+    s += '<rect x="10" y="22" width="110" height="74" fill="#DCE4DE"/>';
+    var g = '', x, y;
+    for (x = 22; x < 340; x += 24) g += 'M' + x + ' 96V194';
+    for (y = 120; y < 194; y += 24) g += 'M0 ' + y + 'H340';
+    for (x = 22; x < 120; x += 24) g += 'M' + x + ' 22V96';
+    for (y = 46; y < 96; y += 24) g += 'M10 ' + y + 'H120';
+    s += '<path d="' + g + '" stroke="#B9C7BE" stroke-width="1" fill="none"/>';
+    s += '<rect x="0" y="94" width="340" height="4" fill="#B9C7BE"/>';
+    // floor
+    s += '<rect y="194" width="340" height="36" fill="#E8DCC8"/>';
+    s += '<path d="M40 194L30 230M100 194L96 230M160 194V230M220 194L224 230M280 194L290 230" stroke="#1E3A2F" stroke-opacity=".15" stroke-width="1"/>';
+    s += '<path d="M0 194H340"' + S + '/>';
+    // shower
+    s += '<path d="M34 40V124M34 40H54" fill="none" stroke="#6B6B63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<path d="M46 42h18l-3 6h-12z" fill="#FFFFFF"' + S + '/>';
+    s += '<path d="M50 56v6M55 58v6M60 56v6" stroke="#B9C7BE" stroke-width="1.8" stroke-linecap="round"/>';
+    s += '<rect x="26" y="120" width="16" height="11" rx="3" fill="#FFFFFF"' + S + '/>';
+    s += '<path d="M42 125.5h6"' + S + '/>';
+    s += '<rect x="80" y="108" width="26" height="4" rx="1" fill="#FFFFFF"' + S1 + '/>';
+    s += '<rect x="86" y="96" width="7" height="12" rx="2" fill="#B9C7BE"' + S1 + '/>';
+    s += '<rect x="95" y="100" width="6" height="8" rx="2" fill="#E8DCC8"' + S1 + '/>';
+    s += '<rect x="8" y="188" width="116" height="9" rx="2" fill="#FFFFFF"' + S + '/>';
+    s += '<ellipse cx="66" cy="192.5" rx="6" ry="1.8" fill="#6B6B63"/>';
+    s += '<rect x="118" y="22" width="6" height="168" fill="#FFFFFF" fill-opacity=".7"' + S1 + '/>';
+    // mirror, basin, cabinet, plant
+    s += '<rect x="250" y="26" width="64" height="58" rx="10" fill="#FFFFFF"' + S + '/>';
+    s += '<path d="M262 46l10-10M264 58l18-18" stroke="#B9C7BE" stroke-width="2" stroke-linecap="round"/>';
+    s += '<path d="M282 99V90H290" fill="none" stroke="#6B6B63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<rect x="236" y="108" width="92" height="9" rx="2" fill="#FFFFFF"' + S + '/>';
+    s += '<path d="M263 108h38c0-1-2-9-19-9s-19 8-19 9z" fill="#FFFFFF"' + S + '/>';
+    s += '<rect x="240" y="117" width="84" height="54" rx="3" fill="#B9C7BE"' + S + '/>';
+    s += '<path d="M282 117V171M246 171v8M318 171v8"' + S + ' fill="none"/>';
+    s += '<path d="M276 138v10M288 138v10" stroke="#1E3A2F" stroke-width="2.2" stroke-linecap="round"/>';
+    s += '<path d="M310 108l2-10h10l2 10z" fill="#C2643A"' + S + '/>';
+    s += '<path d="M317 98C312 90 309 86 310 80C315 84 317 90 317 98C318 90 322 84 327 82C327 88 323 94 317 98Z" fill="#2C4A3E"' + S1 + '/>';
+    // bath mat
+    s += '<rect x="26" y="203" width="80" height="12" rx="3" fill="#B9C7BE"' + S + '/>';
+    s += '<path d="M34 209h64" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round"/>';
+
+    if (v === 'A') {
+      // plain white clinical grab bar
+      var knurl = '';
+      for (x = 152; x <= 204; x += 4) knurl += 'M' + x + ' 115v6';
+      s += '<g>' +
+        '<rect x="138" y="113.5" width="80" height="9" rx="4.5" fill="#FFFFFF" stroke="#6B6B63" stroke-width="1.5"/>' +
+        '<path d="' + knurl + '" stroke="#C9C9C4" stroke-width="1"/>' +
+        '<circle cx="140" cy="118" r="9" fill="#D9D9D6" stroke="#6B6B63" stroke-width="1.5"/>' +
+        '<circle cx="216" cy="118" r="9" fill="#D9D9D6" stroke="#6B6B63" stroke-width="1.5"/>' +
+        '<g fill="#6B6B63"><circle cx="140" cy="113" r="1.3"/><circle cx="136" cy="121" r="1.3"/><circle cx="144" cy="121" r="1.3"/>' +
+        '<circle cx="216" cy="113" r="1.3"/><circle cx="212" cy="121" r="1.3"/><circle cx="220" cy="121" r="1.3"/></g>' +
+        '</g>';
+    } else {
+      // towel rail that is also a grab bar; colour comes from --rail
+      s += '<g>' +
+        '<rect class="rail" x="135" y="109" width="10" height="18" rx="5"' + S1 + '/>' +
+        '<rect class="rail" x="211" y="109" width="10" height="18" rx="5"' + S1 + '/>' +
+        '<rect class="rail" x="132" y="114" width="92" height="8" rx="4"' + S1 + '/>' +
+        '<circle class="rail" cx="131" cy="118" r="5"' + S1 + '/>' +
+        '<circle class="rail" cx="225" cy="118" r="5"' + S1 + '/>' +
+        '<path class="sheen" d="M137 116H219M129.5 115.5l1.5-1" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round" fill="none"/>' +
+        '<path class="grain" d="M137 117.2c6-1 12 1 19 0M140 120c6 .8 11-.6 17 .2M200 117c6-.8 12 .8 19 0M199 120.2c7 .6 12-.8 18 0" stroke="#7A5634" stroke-opacity=".85" stroke-width=".9" fill="none"/>' +
+        '<path d="M161 112.5Q178 107.5 195 112.5L196 172Q178 175 160 172Z" fill="#FFFFFF"' + S1 + '/>' +
+        '<path d="M161 124Q178 121 195 124" stroke="#E6DDCF" stroke-width="1.3" fill="none"/>' +
+        '<path d="M160.4 158Q178 160 195.8 158" stroke="#C2643A" stroke-width="3" fill="none"/>' +
+        '<path d="M160.3 164Q178 166 195.9 164" stroke="#C2643A" stroke-width="1.3" fill="none"/>' +
+        '</g>';
+    }
+    return s + '</svg>';
+  }
+
+  /* ------------------------------------------------------------------
+     Small render helpers
+     ------------------------------------------------------------------ */
+  function label(k) { return '<span class="label">' + esc(t(k)) + '</span>'; }
+  function h1(k) { return '<h1 tabindex="-1">' + esc(t(k)) + '</h1>'; }
+
+  function opt(act, val, text, on, radio) {
+    return '<button type="button" class="opt' + (radio ? ' radio' : '') + '" data-act="' + act + '" data-val="' + val + '" data-k="' + act + '-' + val + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="mk" aria-hidden="true">' + CHECK + '</span><span>' + esc(text) + '</span></button>';
+  }
+
+  function bathOrder() { return ORDER === 'ba' ? ['B', 'A'] : ['A', 'B']; }
+
+  function missing() {
+    var m = [], id = SCREEN_IDS[state.screen];
+    if (id === 'visit' && !state.visit) m.push('q-visit');
+    if (id === 'who' && !state.who) m.push('q-who');
+    if (id === 'boxes') {
+      if (!state.rate.night) m.push('q-night');
+      if (!state.box) m.push('q-box');
+    }
+    if (id === 'baths') bathOrder().forEach(function (b) {
+      var x = b.toLowerCase();
+      [x + 'Look', x + 'Trust'].forEach(function (r) { if (!state.rate[r]) m.push('q-' + r); });
+    });
+    return m;
+  }
+  function qcls(id, miss) { return 'q' + (miss.indexOf(id) > -1 ? ' missing' : ''); }
+
+  function nav(miss, nextKey) {
+    var h = '<div class="nav">';
+    if (miss.length) h += '<p class="need" id="need">' + esc(t(miss.length > 1 ? 'needN' : 'need1')) + '</p>';
+    h += '<button type="button" class="btn btn-next" data-act="next" data-k="next"' + (miss.length ? ' aria-describedby="need"' : '') + '><span>' + esc(t(nextKey || 'next')) + '</span>' + ARROW_R + '</button>';
+    h += '<button type="button" class="btn btn-text" data-act="back" data-k="back">' + ARROW_L + '<span>' + esc(t('back')) + '</span></button>';
+    return h + '</div>';
+  }
+
+  /* ------------------------------------------------------------------
+     Screens
+     ------------------------------------------------------------------ */
+  function s0() {
+    return label('w_label') + h1('w_title') +
+      '<div class="card figure">' + homeSVG() + '</div>' +
+      '<p class="lead">' + esc(t('w_p1')) + '</p>' +
+      '<ul class="ticks">' +
+        '<li>' + CB + '<span>' + esc(t('w_b1')) + '</span></li>' +
+        '<li>' + CB + '<span>' + esc(t('w_b2')) + '</span></li>' +
+      '</ul>' +
+      '<div class="nav"><button type="button" class="btn btn-primary" data-act="next" data-k="next"><span>' + esc(t('start')) + '</span>' + ARROW_R + '</button></div>';
+  }
+
+  function s1(miss) {
+    var v = state.visit;
+    var h = label('v_label') + h1('v_title') +
+      '<div class="card figure">' + hallSVG() + '</div>' +
+      '<p>' + esc(t('v_persona')) + '</p>' +
+      '<blockquote class="story">' + esc(t('v_story')) + '</blockquote>' +
+      '<div class="card offer">' + label('v_offerLabel') + '<h2>' + esc(t('v_offerTitle_' + VARIANT)) + '</h2>' +
+        '<p>' + esc(t('v_offerBody_' + VARIANT)) + ' ' + esc(t('v_offerEnd')) + '</p></div>' +
+      stepsStrip() +
+      '<div class="' + qcls('q-visit', miss) + '" id="q-visit"><p class="q-title">' + esc(t('v_ask')) + '</p><div class="choice">' +
+        '<button type="button" class="btn btn-primary' + (v === 'notnow' ? ' is-off' : '') + '" data-act="visit" data-val="book" data-k="visit-book" aria-pressed="' + (v === 'book') + '">' +
+          (v === 'book' ? CHECK : '') + '<span>' + esc(t('v_book')) + '</span></button>' +
+        '<button type="button" class="btn btn-outline' + (v === 'notnow' ? ' is-on' : '') + '" data-act="visit" data-val="notnow" data-k="visit-notnow" aria-pressed="' + (v === 'notnow') + '">' +
+          (v === 'notnow' ? CHECK : '') + '<span>' + esc(t('v_notnow')) + '</span></button>' +
+      '</div></div>';
+
+    if (v) {
+      h += '<div class="followup q" id="followup">';
+      if (v === 'book') h += '<div class="thanks" role="status">' + CB + '<span>' + esc(t('v_thanks')) + '</span></div>';
+      h += '<div class="q" role="group" aria-labelledby="q-reasons-t"><p class="q-title" id="q-reasons-t">' + esc(t(v === 'book' ? 'v_whyYes' : 'v_whatWould')) + '</p>' +
+        '<p class="q-hint">' + esc(t('multi')) + '</p><div class="opts">' +
+        REASONS.map(function (r) {
+          var k = (r === 'nothing' && v === 'book') ? 'r_nothing_yes' : 'r_' + r;
+          return opt('reason', r, t(k), state.reasons.indexOf(r) > -1, false);
+        }).join('') +
+        '</div></div>';
+      h += '<div class="q"><label class="q-title" for="other">' + esc(t('v_other')) + '</label>' +
+        '<textarea id="other" data-k="other" rows="3" maxlength="300" placeholder="' + esc(t('v_otherPh')) + '">' + esc(state.other) + '</textarea></div>';
+      h += '</div>';
+    }
+    return h + nav(miss);
+  }
+
+  // What happens during the visit (identical in both versions)
+  function stepsStrip() {
+    var steps = [['adviser', 'st_1'], ['route', 'st_2'], ['plan', 'st_3']];
+    return '<div class="steps-box"><p class="q-title" id="steps-t">' + esc(t('st_title')) + '</p>' +
+      '<ol class="steps" aria-labelledby="steps-t">' + steps.map(function (x, i) {
+        return '<li><span class="ic"><span class="num" aria-hidden="true">' + (i + 1) + '</span>' + IC[x[0]] + '</span><span>' + esc(t(x[1])) + '</span></li>';
+      }).join('') + '</ol></div>' +
+      '<p class="nothing-day">' + esc(t('st_note')) + '</p>';
+  }
+
+  // New step: who should suggest the visit
+  function sWho(miss) {
+    return label('v_label') + '<h1 tabindex="-1" id="q-who-t">' + esc(t('h_title')) + '</h1>' +
+      '<p>' + esc(t('h_intro')) + '</p>' +
+      '<div class="' + qcls('q-who', miss) + '" id="q-who" role="group" aria-labelledby="q-who-t"><div class="opts">' +
+        WHO.map(function (w) { return opt('who', w, t('who_' + w), state.who === w, true); }).join('') +
+      '</div></div>' +
+      nav(miss);
+  }
+
+  function item(icon, k) { return '<li>' + IC[icon] + '<span>' + esc(t(k)) + '</span></li>'; }
+  function oneVisit() { return '<p class="one">' + CB + '<span>' + esc(t('oneVisit')) + '</span></p>'; }
+
+  function s2(miss) {
+    return label('b_label') + h1('b_title') +
+      '<p>' + esc(t('b_intro')) + '</p>' +
+      '<article class="card" id="card-night">' +
+        '<div class="box-head"><span class="badge">' + IC.moon + '</span><div>' + label('nb_label') + '<h2>' + esc(t('nb_name')) + '</h2></div></div>' +
+        '<div class="ba">' +
+          '<figure><span class="ba-tag" aria-hidden="true">' + esc(t('ba_before')) + '</span>' + nightSVG(false) + '</figure>' +
+          '<figure><span class="ba-tag" aria-hidden="true">' + esc(t('ba_after')) + '</span>' + nightSVG(true) + '</figure>' +
+        '</div>' +
+        '<div class="night-q">' + scale('night', 'nb_ask', miss) + '</div>' +
+        '<ul class="items">' + item('light', 'nb_i1') + item('strips', 'nb_i2') + '</ul>' +
+        '<p class="price">' + esc(t('nb_price')) + '</p>' + oneVisit() +
+      '</article>' +
+      '<article class="card">' +
+        '<div class="box-head"><span class="badge">' + IC.drop + '</span><div>' + label('bb_label') + '<h2>' + esc(t('bb_name')) + '</h2></div></div>' +
+        '<ul class="items">' + item('rail', 'bb_i1') + item('floor', 'bb_i2') + item('seat', 'bb_i3') + '</ul>' +
+        '<p class="price">' + esc(t('bb_price')) + '</p>' +
+        '<p class="aid">' + esc(t('bb_aid')) + '</p>' + oneVisit() +
+      '</article>' +
+      '<p class="fine">' + esc(t('b_note')) + '</p>' +
+      '<div class="' + qcls('q-box', miss) + '" id="q-box" role="group" aria-labelledby="q-box-t"><p class="q-title" id="q-box-t">' + esc(t('b_ask')) + '</p><div class="opts">' +
+        opt('box', 'night', t('nb_name'), state.box === 'night', true) +
+        opt('box', 'bath', t('bb_name'), state.box === 'bath', true) +
+        opt('box', 'neither', t('b_neither'), state.box === 'neither', true) +
+      '</div></div>' +
+      nav(miss);
+  }
+
+  function scale(key, titleKey, miss) {
+    var id = 'q-' + key;
+    var h = '<div class="' + qcls(id, miss) + '" id="' + id + '" role="group" aria-labelledby="' + id + '-t"><p class="q-title" id="' + id + '-t">' + esc(t(titleKey)) + '</p><div class="scale">';
+    ['0', '1', '2'].forEach(function (n) {
+      h += '<button type="button" data-act="rate" data-val="' + key + ':' + n + '" data-k="rate-' + key + '-' + n + '" aria-pressed="' + (state.rate[key] === n) + '">' + esc(t('sc_' + n)) + '</button>';
+    });
+    return h + '</div></div>';
+  }
+
+  function bathCard(b, miss) {
+    var x = b.toLowerCase();
+    var h = '<article class="card bath-card" id="card-' + b + '">' +
+      '<div class="bath-head"><span class="tag" aria-hidden="true">' + b + '</span><h2>' + esc(t('t_' + x)) + '</h2></div>' +
+      bathSVG(b) + '<p class="cap">' + esc(t('t_' + x + 'Cap')) + '</p>';
+    if (b === 'B') {
+      var sw = ['brass', 'oak', 'black'].map(function (f) {
+        return '<button type="button" class="sw" data-act="finish" data-val="' + f + '" data-k="finish-' + f + '" aria-pressed="' + (state.finish === f) + '">' +
+          '<span class="chip" aria-hidden="true" style="background:' + FINISH[f] + '">' + CHIP_DETAIL[f] + '</span><span>' + esc(t('f_' + f)) + '</span></button>';
+      }).join('');
+      h += '<div class="q" role="group" aria-labelledby="fin-t"><p class="q-title" id="fin-t">' + esc(t('t_finish')) + '</p>' +
+        '<div class="swatches">' + sw + '</div>' +
+        '<p class="finish-now" id="finishNow" aria-live="polite">' + esc(t('t_finishNow', { f: t('f_' + state.finish) })) + '</p></div>';
+    }
+    return h + scale(x + 'Look', 't_look', miss) + scale(x + 'Trust', 't_trust', miss) + '</article>';
+  }
+
+  function s3(miss) {
+    var order = bathOrder();
+    return label('t_label') + h1('t_title') +
+      '<blockquote class="story"><p>' + esc(t('t_quote')) + '</p><footer class="by">' + esc(t('t_quoteBy')) + '</footer></blockquote>' +
+      '<p>' + esc(t('t_intro')) + '</p>' +
+      bathCard(order[0], miss) + bathCard(order[1], miss) +
+      nav(miss);
+  }
+
+  function s4() {
+    return label('a_label') + h1('a_title') +
+      '<p>' + esc(t('a_intro')) + '</p>' +
+      '<div class="q" role="group" aria-labelledby="q-age-t"><p class="q-title" id="q-age-t">' + esc(t('a_q1')) + '</p><div class="opts">' +
+        ['70', '60', 'child', 'other'].map(function (a) { return opt('age', a, t('a1_' + a), state.age === a, true); }).join('') +
+      '</div></div>' +
+      '<div class="q" role="group" aria-labelledby="q-live-t"><p class="q-title" id="q-live-t">' + esc(t('a_q2')) + '</p><div class="opts">' +
+        ['alone', 'with'].map(function (a) { return opt('live', a, t('a2_' + a), state.live === a, true); }).join('') +
+      '</div></div>' +
+      nav([], 'seeAnswers');
+  }
+
+  function joinList(items) {
+    return items.map(function (x, i) { return i ? x.charAt(0).toLocaleLowerCase(state.lang) + x.slice(1) : x; }).join(t('listSep'));
+  }
+
+  // [label, value, group]. Groups become blank-line breaks in the WhatsApp text:
+  // 1 version + visit, 2 who suggests it, 3 boxes + hallway, 4 bathrooms + order + finish, 5 about you.
+  function rows() {
+    var na = t('s_na'), skip = t('s_skip'), v = state.visit, r = [];
+    r.push([t('s_version'), t('ver_' + VARIANT), 1]);
+    r.push([t('s_visit'), v ? t(v === 'book' ? 'sv_book' : 'sv_notnow') : na, 1]);
+    var reasons = REASONS.filter(function (x) { return state.reasons.indexOf(x) > -1; }).map(function (x) {
+      return t((x === 'nothing' && v === 'book') ? 'r_nothing_yes' : 'r_' + x);
+    });
+    r.push([t(v === 'notnow' ? 's_whatWould' : 's_whyYes'), reasons.length ? joinList(reasons) : skip, 1]);
+    r.push([t('s_other'), cleanText(state.other) || skip, 1]);
+    r.push([t('s_who'), state.who ? t('who_' + state.who) : na, 2]);
+    r.push([t('s_night'), state.rate.night ? t('sc_' + state.rate.night) : na, 3]);
+    r.push([t('s_box'), state.box ? t({ night: 'nb_name', bath: 'bb_name', neither: 'b_neither' }[state.box]) : na, 3]);
+    r.push([t('s_order'), t('ord_' + ORDER), 4]);
+    RATES.forEach(function (k) { r.push([t('s_' + k), state.rate[k] ? t('sc_' + state.rate[k]) : na, 4]); });
+    r.push([t('s_finish'), t('f_' + state.finish) + (state.finishTouched ? '' : ' ' + t('s_default')), 4]);
+    r.push([t('s_age'), state.age ? t('a1_' + state.age) : skip, 5]);
+    r.push([t('s_live'), state.live ? t('a2_' + state.live) : skip, 5]);
+    return r;
+  }
+
+  function stamp() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    var off = -d.getTimezoneOffset(), sign = off >= 0 ? '+' : '-';
+    off = Math.abs(off);
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) +
+      ' (UTC' + sign + p(Math.floor(off / 60)) + ':' + p(off % 60) + ')';
+  }
+
+  function waText() {
+    var c = t('colon');
+    var lines = ['A2 Home Adaptation test', t('langLine') + c + t('langName'), t('timeLine') + c + stamp()];
+    var group = 0;
+    rows().forEach(function (x) {
+      if (x[2] !== group) { lines.push(''); group = x[2]; }
+      lines.push(x[0] + c + x[1]);
+    });
+    return lines.join('\n').replace(/\u2060/g, '');
+  }
+  function waLink() {
+    return 'https://wa.me/' + TO + '?text=' + encodeURIComponent(waText());
+  }
+
+  function s5() {
+    var list = rows().map(function (x) {
+      return '<li><span class="k">' + esc(x[0]) + '</span><span class="v">' + esc(x[1]) + '</span></li>';
+    }).join('');
+    return label('s_label') + h1('s_title') +
+      '<p>' + esc(t('s_intro')) + '</p>' +
+      '<div class="card"><ul class="sum">' + list + '</ul></div>' +
+      '<div class="nav">' +
+        '<a class="btn btn-primary btn-big" id="send" href="' + esc(waLink()) + '" target="_blank" rel="noopener noreferrer" data-act="send" data-k="send">' + CHAT + '<span>' + esc(t('s_send')) + '</span></a>' +
+        '<p class="to">' + esc(t(TO ? 's_toTeam' : 's_toPick')) + '</p>' +
+        '<div class="thanks" id="sentNote" role="status"' + (state.sent ? '' : ' hidden') + '>' + CB + '<span>' + esc(t('s_sent')) + '</span></div>' +
+        '<button type="button" class="btn btn-outline" data-act="restart" data-k="restart">' + esc(t('s_restart')) + '</button>' +
+        '<button type="button" class="btn btn-text" data-act="back" data-k="back">' + ARROW_L + '<span>' + esc(t('back')) + '</span></button>' +
+      '</div>';
+  }
+
+  var SCREENS = [s0, s1, sWho, s2, s3, s4, s5];  // same order as SCREEN_IDS
+
+  /* ------------------------------------------------------------------
+     Rendering, navigation, events
+     ------------------------------------------------------------------ */
+  var main = document.getElementById('main');
+  var progressEl = document.getElementById('progress');
+  var langEl = document.getElementById('lang');
+
+  function renderTop() {
+    var d = '';
+    for (var i = 0; i < TOTAL; i++) d += '<span class="dot' + (i < state.screen ? ' done' : (i === state.screen ? ' now' : '')) + '"></span>';
+    progressEl.innerHTML = '<span class="dots" aria-hidden="true">' + d + '</span><span class="step">' + esc(t('step', { n: state.screen + 1, t: TOTAL })) + '</span>';
+    langEl.setAttribute('aria-label', t('langLabel'));
+    langEl.innerHTML = ['en', 'fr'].map(function (l) {
+      return '<button type="button" data-act="lang" data-val="' + l + '" data-k="lang-' + l + '" lang="' + l + '" aria-pressed="' + (state.lang === l) + '" aria-label="' + (l === 'en' ? 'English' : 'Français') + '">' + l.toUpperCase() + '</button>';
+    }).join('');
+  }
+
+  function render(opts) {
+    opts = opts || {};
+    var active = document.activeElement;
+    var key = opts.focusKey || (active && active.getAttribute ? active.getAttribute('data-k') : null);
+    document.documentElement.lang = state.lang;
+    document.title = t('docTitle');
+    renderTop();
+    var miss = state.showNeed ? missing() : [];
+    if (!miss.length) state.showNeed = false;
+    main.innerHTML = '<section class="screen' + (opts.animate && !reduceMotion ? ' enter' : '') + '">' + SCREENS[state.screen](miss) + '</section>' +
+      '<footer class="foot">' + esc(t('footer')) + '</footer>';
+    var target = null;
+    if (opts.focusHeading) target = main.querySelector('h1');
+    else if (key) target = document.querySelector('[data-k="' + key + '"]');
+    if (target) { try { target.focus({ preventScroll: true }); } catch (e) { /* older browsers */ } }
+  }
+
+  var histIdx = 0;
+  function go(n, how) {
+    n = Math.max(0, Math.min(TOTAL - 1, n));
+    state.screen = n;
+    state.showNeed = false;
+    render({ animate: true, focusHeading: true });
+    window.scrollTo(0, 0);
+    try {
+      if (how === 'push') { histIdx++; history.pushState({ s: n, i: histIdx }, ''); }
+      else if (how === 'replace') history.replaceState({ s: n, i: histIdx }, '');
+    } catch (e) { /* history not available */ }
+  }
+
+  function next() {
+    var m = missing();
+    if (m.length) {
+      state.showNeed = true;
+      render({ focusKey: 'next' });
+      var q = document.getElementById(m[0]);
+      if (q) q.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      return;
+    }
+    go(state.screen + 1, 'push');
+  }
+
+  function back() {
+    if (state.screen === 0) return;
+    if (histIdx > 0) { try { history.back(); return; } catch (e) {} }
+    go(state.screen - 1, 'replace');
+  }
+
+  function toggleReason(r) {
+    var i = state.reasons.indexOf(r);
+    if (i > -1) state.reasons.splice(i, 1);
+    else if (r === 'nothing') state.reasons = ['nothing'];
+    else {
+      state.reasons = state.reasons.filter(function (x) { return x !== 'nothing'; });
+      state.reasons.push(r);
+    }
+  }
+
+  function applyFinish() {
+    var svg = document.getElementById('bathB');
+    if (svg) {
+      svg.style.setProperty('--rail', FINISH[state.finish]);
+      svg.setAttribute('data-finish', state.finish);
+    }
+    var bs = document.querySelectorAll('[data-act="finish"]');
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute('data-val') === state.finish));
+    var fn = document.getElementById('finishNow');
+    if (fn) fn.textContent = t('t_finishNow', { f: t('f_' + state.finish) });
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act'), val = el.getAttribute('data-val');
+    switch (act) {
+      case 'lang':
+        if (state.lang !== val) { state.lang = val; render(); }
+        break;
+      case 'next': next(); break;
+      case 'back': back(); break;
+      case 'visit':
+        if (state.visit !== val) { state.visit = val; state.reasons = []; }
+        render();
+        var f = document.getElementById('followup');
+        if (f) f.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        break;
+      case 'reason': toggleReason(val); render(); break;
+      case 'who': state.who = val; render(); break;
+      case 'box': state.box = val; render(); break;
+      case 'rate':
+        var p = val.split(':');
+        state.rate[p[0]] = p[1];
+        render();
+        break;
+      case 'finish':
+        state.finish = val; state.finishTouched = true;
+        applyFinish();
+        break;
+      case 'age': state.age = state.age === val ? null : val; render(); break;
+      case 'live': state.live = state.live === val ? null : val; render(); break;
+      case 'send':
+        // Refresh the link so the timestamp is the moment of sending; the browser then follows it.
+        el.setAttribute('href', waLink());
+        state.sent = true;
+        var note = document.getElementById('sentNote');
+        if (note) note.hidden = false;
+        break;
+      case 'restart':
+        if (window.confirm(t('s_restartQ'))) { state = fresh(state.lang); go(0, 'push'); }
+        break;
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'other') state.other = e.target.value;
+  });
+
+  window.addEventListener('popstate', function (e) {
+    var st = e.state;
+    if (!st || typeof st.s !== 'number') return;
+    histIdx = st.i || 0;
+    state.screen = Math.max(0, Math.min(TOTAL - 1, st.s));
+    state.showNeed = false;
+    render({ animate: true, focusHeading: true });
+    window.scrollTo(0, 0);
+  });
+
+  // Keep the assigned version and bathroom order in the address bar (see VARIANT / ORDER above).
+  try {
+    var u = new URL(window.location.href);
+    u.searchParams.set('v', VARIANT);
+    u.searchParams.set('o', ORDER);
+    history.replaceState({ s: 0, i: 0 }, '', u.href);
+  } catch (e) {
+    try { history.replaceState({ s: 0, i: 0 }, ''); } catch (e2) {}
+  }
+  render({ animate: true });
+})();
+</script>
+</body>
+</html>
