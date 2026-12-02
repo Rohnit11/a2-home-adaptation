@@ -21,7 +21,6 @@
   --sans:Calibri,Carlito,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --r:14px;
   --shadow:0 1px 2px rgba(30,58,47,.05),0 6px 20px rgba(30,58,47,.07);
-  --rail:#C9A24A;
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -142,37 +141,6 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
 .one .cb svg{width:14px;height:14px}
 .fine{margin:-4px 0 0;font-size:18px;color:var(--muted)}
 
-/* Night Box hallway, before and after */
-.ba{display:grid;grid-gap:10px;margin:14px 0 0}
-.ba figure{position:relative;margin:0}
-.ba svg{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
-.ba-tag{position:absolute;top:8px;left:8px;padding:2px 10px;border-radius:999px;background:#fff;color:var(--green);font-weight:700;font-size:18px;line-height:1.3}
-.night-q{margin:0 -6px}
-.night-q .q-title{padding:0 6px}
-@media (min-width:420px){.ba{grid-template-columns:1fr 1fr}}
-
-/* Bathrooms */
-.bath-head{display:flex;align-items:center;margin-bottom:12px}
-.tag{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;margin-right:12px;border-radius:50%;background:var(--green);color:#fff;font-family:var(--serif);font-size:21px;line-height:1}
-.bath-head h2{margin:0}
-.bath{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
-.bath .rail{fill:var(--rail);transition:fill .25s ease}
-.bath .grain{display:none}
-.bath[data-finish="oak"] .grain{display:inline}
-.bath[data-finish="oak"] .sheen{display:none}
-.cap{margin:10px 0 0;color:var(--muted)}
-.bath-card{padding:14px 12px 16px}
-.scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:6px;margin-top:10px}
-.scale button{min-width:0;min-height:56px;padding:8px 3px;border:2px solid var(--sage);border-radius:12px;background:#fff;font-weight:600;font-size:18px;line-height:1.2;color:var(--green);cursor:pointer;overflow-wrap:normal;word-break:normal;-webkit-tap-highlight-color:transparent}
-.scale button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;margin-top:10px}
-.sw{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:94px;padding:12px 4px 10px;border:2px solid var(--sage);border-radius:12px;background:#fff;font-weight:600;font-size:18px;line-height:1.2;color:var(--green);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.sw .chip{position:relative;overflow:hidden;display:block;width:40px;height:40px;margin-bottom:8px;border-radius:50%;border:2px solid rgba(30,58,47,.35)}
-.sw .chip svg{position:absolute;top:0;left:0;width:100%;height:100%}
-.sw[aria-pressed="true"]{border-color:var(--green);background:var(--pale)}
-.sw[aria-pressed="true"] .chip{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--green)}
-.finish-now{margin:10px 0 0;color:var(--muted)}
-
 /* Summary */
 .sum{list-style:none;margin:0;padding:0}
 .sum li{padding:11px 0;border-top:1px solid var(--line)}
@@ -185,10 +153,6 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
 
 .foot{margin-top:28px;padding:16px 4px 4px;border-top:1px solid var(--line);font-size:18px;line-height:1.45;color:var(--muted);text-align:center}
 
-@media (max-width:369px){
-  .scale{grid-gap:4px}
-  .scale button{padding:8px 1px}
-}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -241,13 +205,11 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
       v_label: 'The free visit',
       v_title: 'Meet Monique, 72',
       v_alt: 'Monique, with short white hair and a cardigan, feeling her way along her dark hallway at night.',
-      v_persona: 'Monique lives alone. She loves her home, and she wants it to look like her home, not a hospital.',
+      v_persona: 'Monique lives alone.',
       v_story: 'Last winter, Monique slipped in the shower. She was fine, and she told no one.',
       v_offerLabel: 'The offer',
-      v_offerTitle_safety: 'A free fall-prevention visit',
-      v_offerTitle_home: 'A free home refresh visit',
-      v_offerBody_safety: 'An adviser walks through your home with you, room by room, including your night-time routes, and checks for fall risks.',
-      v_offerBody_home: 'An adviser walks through your home with you, room by room, including your night-time routes, and suggests small changes that keep it looking like your home.',
+      v_offerTitle: 'A free room-by-room visit',
+      v_offerBody: 'An adviser walks through your home with you, room by room, including your night-time routes, and suggests small changes that keep it looking like your home.',
       v_offerEnd: 'Nothing to buy during the visit.',
       st_title: 'What happens during the visit',
       st_1: 'An adviser comes for about an hour',
@@ -290,26 +252,19 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
       b_note: 'Indicative prices for this prototype.',
       b_ask: 'Which box would you start with?',
       b_neither: 'Neither',
+      c_ask: 'If most of the cost were covered, would you do this now, before any fall?',
+      c_now: 'Yes, now',
+      c_later: 'Maybe later',
+      c_after: 'Only after a fall or a scare',
+      x_ask: 'What would really stop you?',
+      x_price: 'The price',
+      x_need: 'I don’t feel I need it yet',
+      x_works: 'The hassle of works at home',
+      x_someone: 'Having someone in my home',
+      x_nothing: 'Nothing, I’d do it',
+      s_covered: 'If most of the cost were covered',
+      s_stop: 'What would really stop me',
 
-      t_label: 'Two bathrooms',
-      t_title: 'Which bathroom looks like home?',
-      t_intro: 'This is the same bathroom, drawn twice. Only the bar next to the shower changes.',
-      t_a: 'Bathroom A',
-      t_b: 'Bathroom B',
-      t_aAlt: 'Bathroom A: a shower, a sink and a plain white grab bar on the wall next to the shower.',
-      t_bAlt: 'Bathroom B: the same bathroom, with a towel rail and a towel in the same spot.',
-      t_aCap: 'A white grab bar next to the shower.',
-      t_bCap: 'A towel rail next to the shower. It is also a grab bar.',
-      t_finish: 'Choose a finish',
-      t_finishNow: 'Finish: {f}',
-      f_brass: 'Brass',
-      f_oak: 'Oak',
-      f_black: 'Black',
-      t_look: '“Looks like my home”',
-      t_trust: '“I’d trust it to hold me”',
-      sc_0: 'Not really',
-      sc_1: 'Somewhat',
-      sc_2: 'Yes',
 
       a_label: 'About you',
       a_title: 'A little about you',
@@ -339,12 +294,6 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
       s_whatWould: 'What would make it a yes',
       s_other: 'Anything else',
       s_box: 'Box to start with',
-      s_aLook: 'Bathroom A · looks like my home',
-      s_aTrust: 'Bathroom A · I’d trust it to hold me',
-      s_bLook: 'Bathroom B · looks like my home',
-      s_bTrust: 'Bathroom B · I’d trust it to hold me',
-      s_finish: 'Towel rail finish',
-      s_default: '(default, not changed)',
       s_age: 'I am',
       s_live: 'I live',
       s_na: 'Not answered',
@@ -360,23 +309,11 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
       who_club: 'A local seniors’ club',
       who_none: 'No one, I’d decide myself',
 
-      ba_before: 'Before',
-      ba_after: 'After',
-      ba_beforeAlt: 'Before: the hallway at night, dark, with the edge of a rug, the bedroom door on the left and the bathroom door at the far end.',
-      ba_afterAlt: 'After: the same hallway with small motion-sensor lights along the floor, making a soft warm path from the bedroom to the bathroom.',
-      nb_ask: 'Would you want this in your home?',
 
       t_quote: '“My home should look like my home, not like a hospital.”',
       t_quoteBy: '— Monique, 72',
 
-      s_version: 'Version shown',
-      ver_safety: 'Safety',
-      ver_home: 'Home',
       s_who: 'Would like to hear it from',
-      s_night: 'Night Box hallway · would want it',
-      s_order: 'Order shown',
-      ord_ab: 'A first',
-      ord_ba: 'B first'
     },
 
     fr: {
@@ -407,13 +344,11 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
       v_label: 'La visite gratuite',
       v_title: 'Voici Monique, 72 ans',
       v_alt: 'Monique, cheveux blancs courts et gilet, avance à tâtons dans son couloir sombre, la nuit.',
-      v_persona: 'Monique vit seule. Elle aime son intérieur et ne veut surtout pas qu’il ressemble à une chambre d’hôpital.',
+      v_persona: 'Monique vit seule.',
       v_story: 'L’hiver dernier, Monique a glissé dans sa douche. Plus de peur que de mal, et elle n’en a parlé à personne.',
       v_offerLabel: 'La proposition',
-      v_offerTitle_safety: 'Une visite gratuite de prévention des chutes',
-      v_offerTitle_home: 'Une visite gratuite pour repenser votre intérieur',
-      v_offerBody_safety: 'Un conseiller vient chez vous et fait le tour avec vous, pièce par pièce, sans oublier le chemin que vous faites la nuit. Il repère avec vous ce qui pourrait provoquer une chute.',
-      v_offerBody_home: 'Un conseiller vient chez vous et fait le tour avec vous, pièce par pièce, sans oublier le chemin que vous faites la nuit. Il vous propose de petits changements, pour que votre intérieur reste le vôtre.',
+      v_offerTitle: 'Une visite gratuite, pièce par pièce',
+      v_offerBody: 'Un conseiller vient chez vous et fait le tour avec vous, pièce par pièce, sans oublier le chemin que vous faites la nuit. Il vous propose de petits changements, pour que votre intérieur reste le vôtre.',
       v_offerEnd: 'Rien à acheter pendant la visite.',
       st_title: 'Comment se passe la visite',
       st_1: 'Un conseiller vient pendant une heure environ',
@@ -456,26 +391,19 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
       b_note: 'Prix donnés à titre indicatif pour ce prototype.',
       b_ask: 'Par quelle box commenceriez-vous ?',
       b_neither: 'Aucune des deux',
+      c_ask: 'Si l’essentiel du coût était pris en charge, le feriez-vous maintenant, avant toute chute ?',
+      c_now: 'Oui, maintenant',
+      c_later: 'Peut-être plus tard',
+      c_after: 'Seulement après une chute ou une frayeur',
+      x_ask: 'Qu’est-ce qui vous retiendrait vraiment ?',
+      x_price: 'Le prix',
+      x_need: 'Je ne ressens pas encore le besoin',
+      x_works: 'Les travaux et le dérangement',
+      x_someone: 'Faire entrer quelqu’un chez moi',
+      x_nothing: 'Rien, je le ferais',
+      s_covered: 'Si l’essentiel du coût était pris en charge',
+      s_stop: 'Ce qui me retiendrait vraiment',
 
-      t_label: 'Deux salles de bain',
-      t_title: 'Quelle salle de bain ressemble à chez vous ?',
-      t_intro: 'C’est la même salle de bain, dessinée deux fois. Seule la barre à côté de la douche change.',
-      t_a: 'Salle de bain A',
-      t_b: 'Salle de bain B',
-      t_aAlt: 'Salle de bain A : une douche, un lavabo et une barre d’appui blanche toute simple au mur, à côté de la douche.',
-      t_bAlt: 'Salle de bain B : la même salle de bain, avec au même endroit un porte-serviettes et sa serviette.',
-      t_aCap: 'Une barre d’appui blanche à côté de la douche.',
-      t_bCap: 'Un porte-serviettes à côté de la douche, qui sert aussi de barre d’appui.',
-      t_finish: 'Choisissez une finition',
-      t_finishNow: 'Finition choisie : {f}',
-      f_brass: 'Laiton',
-      f_oak: 'Chêne',
-      f_black: 'Noir',
-      t_look: '« Ça ressemble à chez moi »',
-      t_trust: '« Je m’y tiendrais sans crainte »',
-      sc_0: 'Pas vraiment',
-      sc_1: 'Un peu',
-      sc_2: 'Oui',
 
       a_label: 'À propos de vous',
       a_title: 'Un mot sur vous',
@@ -505,12 +433,6 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
       s_whatWould: 'Ce qui pourrait vous décider',
       s_other: 'Autre chose',
       s_box: 'Box choisie en premier',
-      s_aLook: 'Salle de bain A · ça ressemble à chez moi',
-      s_aTrust: 'Salle de bain A · je m’y tiendrais sans crainte',
-      s_bLook: 'Salle de bain B · ça ressemble à chez moi',
-      s_bTrust: 'Salle de bain B · je m’y tiendrais sans crainte',
-      s_finish: 'Finition du porte-serviettes',
-      s_default: '(laissée par défaut)',
       s_age: 'Qui répond',
       s_live: 'Quelqu’un vit avec vous',
       s_na: 'Sans réponse',
@@ -526,23 +448,11 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
       who_club: 'Un club seniors près de chez moi',
       who_none: 'Personne, je déciderais seul(e)',
 
-      ba_before: 'Avant',
-      ba_after: 'Après',
-      ba_beforeAlt: 'Avant : le couloir la nuit, dans le noir, avec le bord d’un tapis, la porte de la chambre à gauche et celle de la salle de bain au fond.',
-      ba_afterAlt: 'Après : le même couloir, avec de petites veilleuses à détecteur de mouvement le long du sol, qui tracent un chemin de lumière douce de la chambre à la salle de bain.',
-      nb_ask: 'Voudriez-vous la même chose chez vous ?',
 
       t_quote: '« Ma maison doit ressembler à ma maison, pas à un hôpital. »',
       t_quoteBy: '— Monique, 72 ans',
 
-      s_version: 'Version présentée',
-      ver_safety: 'Sécurité',
-      ver_home: 'Maison',
       s_who: 'Aimerait en entendre parler par',
-      s_night: 'Couloir Box Nuit · voudrait la même chose',
-      s_order: 'Ordre présenté',
-      ord_ab: 'A d’abord',
-      ord_ba: 'B d’abord'
     }
   };
 
@@ -558,37 +468,21 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
     });
   });
 
-  var FINISH = { brass: '#C9A24A', oak: '#B98A5E', black: '#2B2B2B' };
-  // Swatch details: a highlight so brass reads as polished metal, grain lines so oak reads as wood.
-  var CHIP_DETAIL = {
-    brass: '<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><ellipse cx="12" cy="11" rx="6.5" ry="3.2" transform="rotate(-35 12 11)" fill="#FFFFFF" fill-opacity=".75"/><circle cx="25" cy="25.5" r="1.7" fill="#FFFFFF" fill-opacity=".45"/></svg>',
-    oak: '<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><g fill="none" stroke="#7A5634" stroke-width="1.2" stroke-linecap="round" stroke-opacity=".85"><path d="M2 11.5c8-2.5 18 2 32-1"/><path d="M1 18.5c9 2 19-2.5 34 .5"/><path d="M3 26c8-1.5 17 2 30-.5"/></g></svg>',
-    black: ''
-  };
   var REASONS = ['slip', 'doctor', 'grandchild', 'renovation', 'winter', 'children', 'nothing'];
-  var RATES = ['aLook', 'aTrust', 'bLook', 'bTrust'];
+  var COVERED = ['now', 'later', 'after'];
+  var STOPS = ['price', 'need', 'works', 'someone', 'nothing'];
   var WHO = ['doctor', 'pharmacist', 'children', 'mutuelle', 'friend', 'club', 'none'];
-  var SCREEN_IDS = ['welcome', 'visit', 'who', 'boxes', 'baths', 'about', 'summary'];
+  var SCREEN_IDS = ['welcome', 'visit', 'who', 'boxes', 'about', 'summary'];
   var TOTAL = SCREEN_IDS.length;
 
   /* ------------------------------------------------------------------
-     URL parameters: ?to=33612345678 (digits only), ?lang=fr, and the A/B tests below
+     URL parameters: ?to=33612345678 (digits only) and ?lang=fr
      ------------------------------------------------------------------ */
   var params = { get: function () { return null; } };
   try { params = new URLSearchParams(window.location.search); } catch (e) {}
   var TO = String(params.get('to') || '').replace(/\D/g, '').replace(/^00/, '');
   if (TO.length < 7 || TO.length > 15) TO = '';
   var startLang = /^fr/i.test(params.get('lang') || '') ? 'fr' : 'en';
-
-  /* A/B tests, assigned once per tester (50/50) unless the link sets them:
-     ?v=safety or ?v=home  -> framing of the visit offer
-     ?o=ab or ?o=ba        -> which bathroom is shown first
-     Both are written back into the address bar at start, so Back, Start again
-     and even a page reload keep the same version and order. */
-  var VARIANT = String(params.get('v') || '').toLowerCase();
-  if (VARIANT !== 'safety' && VARIANT !== 'home') VARIANT = Math.random() < 0.5 ? 'safety' : 'home';
-  var ORDER = String(params.get('o') || '').toLowerCase();
-  if (ORDER !== 'ab' && ORDER !== 'ba') ORDER = Math.random() < 0.5 ? 'ab' : 'ba';
 
   /* ------------------------------------------------------------------
      State: kept in memory only. Nothing is stored in the browser.
@@ -599,8 +493,7 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
       visit: null, reasons: [], other: '',
       who: null,
       box: null,
-      rate: { night: null, aLook: null, aTrust: null, bLook: null, bTrust: null },
-      finish: 'brass', finishTouched: false,
+      covered: null, stops: [],
       age: null, live: null,
       showNeed: false, sent: false
     };
@@ -694,50 +587,6 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
     '<path d="M14.5 17h19v21h-19zM24 17v21M14.5 27H24M24 30.5h9.5" fill="none" stroke="#2C4A3E" stroke-width="1.5" stroke-linejoin="round"/>' +
     '<path d="M26.5 22.5l2.2 2.2 3.8-4.4" fill="none" stroke="#C2643A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  // Night Box: the same hallway at night, before and after (motion-sensor lights along the floor).
-  function nightSVG(after) {
-    function n(x) { return Math.round(x * 10) / 10; }
-    var s = '<svg viewBox="0 0 320 180" role="img" aria-label="' + esc(t(after ? 'ba_afterAlt' : 'ba_beforeAlt')) + '">';
-    s += '<rect width="320" height="180" fill="#1E3A2F"/>';
-    s += '<path d="M0 0L130 50V120L0 180Z" fill="#2C4A3E"/>';
-    s += '<path d="M320 0L190 50V120L320 180Z" fill="#2C4A3E"/>';
-    s += '<rect x="130" y="50" width="60" height="70" fill="#2C4A3E"/>';
-    s += '<path d="M0 180L130 120H190L320 180Z" fill="#1E3A2F"/>';
-    s += '<path d="M145 120L112 180M160 120V180M175 120L208 180M28 167H292M63 151H257M91 138H229" stroke="#2C4A3E" stroke-width="1"/>';
-    s += '<path d="M0 0L130 50M320 0L190 50M0 180L130 120M320 180L190 120" stroke="#6B6B63" stroke-width="1.2"/>';
-    s += '<rect x="130" y="50" width="60" height="70" fill="none" stroke="#6B6B63" stroke-width="1.2"/>';
-    // bathroom door at the far end
-    s += '<rect x="147" y="66" width="26" height="54" fill="#1E3A2F" stroke="#6B6B63" stroke-width="1.2"/>';
-    s += '<circle cx="168" cy="94" r="1.3" fill="#E8DCC8"/>';
-    // bedroom door, open, on the left wall
-    s += '<path d="M30 54.8L75 61.4V145.4L30 166.2Z" fill="#1E3A2F" stroke="#6B6B63" stroke-width="1.2" stroke-linejoin="round"/>';
-    s += '<path d="M40 131L72 126V137L40 145Z" fill="#B9C7BE" fill-opacity=".25"/>';
-    s += '<path d="M12 52.1L30 54.8V166.2L12 174.5Z" fill="#6B6B63" stroke="#1E3A2F" stroke-width="1.2" stroke-linejoin="round"/>';
-    // picture on the right wall
-    s += '<path d="M230 60.6L260 55.4V81.2L230 81.4Z" fill="#B9C7BE" fill-opacity=".4" stroke="#6B6B63" stroke-width="1.2"/>';
-    // edge of a rug, with a lifted corner
-    s += '<path d="M92 180L108 152H212L228 180Z" fill="#C2643A" fill-opacity=".5" stroke="#1E3A2F" stroke-width="1.2" stroke-linejoin="round"/>';
-    s += '<path d="M104 159H216M100 166H220" stroke="#E8DCC8" stroke-opacity=".4" stroke-width="1.2"/>';
-    var fringe = '';
-    for (var x = 112; x <= 208; x += 6) fringe += 'M' + x + ' 152v-3';
-    s += '<path d="' + fringe + '" stroke="#E8DCC8" stroke-opacity=".55" stroke-width="1"/>';
-    s += '<path d="M204 152H212L209 145Z" fill="#E8DCC8"' + S1 + '/>';
-    if (after) {
-      // small motion-sensor lights low on the wall, each casting a soft warm pool on the floor
-      [[80, 1], [98, .82], [111, .66], [121, .54], [128, .44]].forEach(function (L) {
-        var x = L[0], k = L[1], yb = 180 - 60 * x / 130;
-        s += '<ellipse cx="' + n(x + 14 * k) + '" cy="' + n(yb + 4.5 * k) + '" rx="' + n(32 * k) + '" ry="' + n(8.5 * k) + '" fill="#C2643A" fill-opacity=".28"/>';
-        s += '<ellipse cx="' + n(x + 11 * k) + '" cy="' + n(yb + 3.5 * k) + '" rx="' + n(21 * k) + '" ry="' + n(5.5 * k) + '" fill="#E8DCC8" fill-opacity=".55"/>';
-        s += '<ellipse cx="' + n(x + 7 * k) + '" cy="' + n(yb + 2.2 * k) + '" rx="' + n(10 * k) + '" ry="' + n(2.6 * k) + '" fill="#F4EFE6" fill-opacity=".8"/>';
-        s += '<rect x="' + n(x - 3.5 * k) + '" y="' + n(yb - 7.5 * k) + '" width="' + n(7 * k) + '" height="' + n(4.5 * k) + '" rx="' + n(1.5 * k) + '" fill="#F4EFE6" stroke="#1E3A2F" stroke-width=".8"/>';
-      });
-      s += '<rect x="139" y="115" width="3" height="2.2" rx=".8" fill="#F4EFE6" stroke="#1E3A2F" stroke-width=".6"/>';
-      s += '<ellipse cx="156" cy="122" rx="20" ry="3.2" fill="#C2643A" fill-opacity=".28"/>';
-      s += '<ellipse cx="155" cy="121.6" rx="13" ry="2.2" fill="#E8DCC8" fill-opacity=".6"/>';
-    }
-    return s + '</svg>';
-  }
-
   function homeSVG() {
     return '<svg viewBox="0 0 340 170" role="img" aria-label="' + esc(t('w_alt')) + '">' +
       '<rect width="340" height="170" fill="#DCE4DE"/>' +
@@ -822,83 +671,6 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
       '</svg>';
   }
 
-  // Same bathroom for A and B. Only the bar next to the shower differs.
-  function bathSVG(v) {
-    var label = esc(t(v === 'A' ? 't_aAlt' : 't_bAlt'));
-    var s = '<svg class="bath" id="bath' + v + '" viewBox="0 0 340 230" role="img" aria-label="' + label + '"' +
-      (v === 'B' ? ' data-finish="' + state.finish + '" style="--rail:' + FINISH[state.finish] + '"' : '') + '>';
-    s += '<rect width="340" height="230" fill="#F4EFE6"/>';
-    s += '<rect y="96" width="340" height="98" fill="#DCE4DE"/>';
-    s += '<rect x="10" y="22" width="110" height="74" fill="#DCE4DE"/>';
-    var g = '', x, y;
-    for (x = 22; x < 340; x += 24) g += 'M' + x + ' 96V194';
-    for (y = 120; y < 194; y += 24) g += 'M0 ' + y + 'H340';
-    for (x = 22; x < 120; x += 24) g += 'M' + x + ' 22V96';
-    for (y = 46; y < 96; y += 24) g += 'M10 ' + y + 'H120';
-    s += '<path d="' + g + '" stroke="#B9C7BE" stroke-width="1" fill="none"/>';
-    s += '<rect x="0" y="94" width="340" height="4" fill="#B9C7BE"/>';
-    // floor
-    s += '<rect y="194" width="340" height="36" fill="#E8DCC8"/>';
-    s += '<path d="M40 194L30 230M100 194L96 230M160 194V230M220 194L224 230M280 194L290 230" stroke="#1E3A2F" stroke-opacity=".15" stroke-width="1"/>';
-    s += '<path d="M0 194H340"' + S + '/>';
-    // shower
-    s += '<path d="M34 40V124M34 40H54" fill="none" stroke="#6B6B63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
-    s += '<path d="M46 42h18l-3 6h-12z" fill="#FFFFFF"' + S + '/>';
-    s += '<path d="M50 56v6M55 58v6M60 56v6" stroke="#B9C7BE" stroke-width="1.8" stroke-linecap="round"/>';
-    s += '<rect x="26" y="120" width="16" height="11" rx="3" fill="#FFFFFF"' + S + '/>';
-    s += '<path d="M42 125.5h6"' + S + '/>';
-    s += '<rect x="80" y="108" width="26" height="4" rx="1" fill="#FFFFFF"' + S1 + '/>';
-    s += '<rect x="86" y="96" width="7" height="12" rx="2" fill="#B9C7BE"' + S1 + '/>';
-    s += '<rect x="95" y="100" width="6" height="8" rx="2" fill="#E8DCC8"' + S1 + '/>';
-    s += '<rect x="8" y="188" width="116" height="9" rx="2" fill="#FFFFFF"' + S + '/>';
-    s += '<ellipse cx="66" cy="192.5" rx="6" ry="1.8" fill="#6B6B63"/>';
-    s += '<rect x="118" y="22" width="6" height="168" fill="#FFFFFF" fill-opacity=".7"' + S1 + '/>';
-    // mirror, basin, cabinet, plant
-    s += '<rect x="250" y="26" width="64" height="58" rx="10" fill="#FFFFFF"' + S + '/>';
-    s += '<path d="M262 46l10-10M264 58l18-18" stroke="#B9C7BE" stroke-width="2" stroke-linecap="round"/>';
-    s += '<path d="M282 99V90H290" fill="none" stroke="#6B6B63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
-    s += '<rect x="236" y="108" width="92" height="9" rx="2" fill="#FFFFFF"' + S + '/>';
-    s += '<path d="M263 108h38c0-1-2-9-19-9s-19 8-19 9z" fill="#FFFFFF"' + S + '/>';
-    s += '<rect x="240" y="117" width="84" height="54" rx="3" fill="#B9C7BE"' + S + '/>';
-    s += '<path d="M282 117V171M246 171v8M318 171v8"' + S + ' fill="none"/>';
-    s += '<path d="M276 138v10M288 138v10" stroke="#1E3A2F" stroke-width="2.2" stroke-linecap="round"/>';
-    s += '<path d="M310 108l2-10h10l2 10z" fill="#C2643A"' + S + '/>';
-    s += '<path d="M317 98C312 90 309 86 310 80C315 84 317 90 317 98C318 90 322 84 327 82C327 88 323 94 317 98Z" fill="#2C4A3E"' + S1 + '/>';
-    // bath mat
-    s += '<rect x="26" y="203" width="80" height="12" rx="3" fill="#B9C7BE"' + S + '/>';
-    s += '<path d="M34 209h64" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round"/>';
-
-    if (v === 'A') {
-      // plain white clinical grab bar
-      var knurl = '';
-      for (x = 152; x <= 204; x += 4) knurl += 'M' + x + ' 115v6';
-      s += '<g>' +
-        '<rect x="138" y="113.5" width="80" height="9" rx="4.5" fill="#FFFFFF" stroke="#6B6B63" stroke-width="1.5"/>' +
-        '<path d="' + knurl + '" stroke="#C9C9C4" stroke-width="1"/>' +
-        '<circle cx="140" cy="118" r="9" fill="#D9D9D6" stroke="#6B6B63" stroke-width="1.5"/>' +
-        '<circle cx="216" cy="118" r="9" fill="#D9D9D6" stroke="#6B6B63" stroke-width="1.5"/>' +
-        '<g fill="#6B6B63"><circle cx="140" cy="113" r="1.3"/><circle cx="136" cy="121" r="1.3"/><circle cx="144" cy="121" r="1.3"/>' +
-        '<circle cx="216" cy="113" r="1.3"/><circle cx="212" cy="121" r="1.3"/><circle cx="220" cy="121" r="1.3"/></g>' +
-        '</g>';
-    } else {
-      // towel rail that is also a grab bar; colour comes from --rail
-      s += '<g>' +
-        '<rect class="rail" x="135" y="109" width="10" height="18" rx="5"' + S1 + '/>' +
-        '<rect class="rail" x="211" y="109" width="10" height="18" rx="5"' + S1 + '/>' +
-        '<rect class="rail" x="132" y="114" width="92" height="8" rx="4"' + S1 + '/>' +
-        '<circle class="rail" cx="131" cy="118" r="5"' + S1 + '/>' +
-        '<circle class="rail" cx="225" cy="118" r="5"' + S1 + '/>' +
-        '<path class="sheen" d="M137 116H219M129.5 115.5l1.5-1" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round" fill="none"/>' +
-        '<path class="grain" d="M137 117.2c6-1 12 1 19 0M140 120c6 .8 11-.6 17 .2M200 117c6-.8 12 .8 19 0M199 120.2c7 .6 12-.8 18 0" stroke="#7A5634" stroke-opacity=".85" stroke-width=".9" fill="none"/>' +
-        '<path d="M161 112.5Q178 107.5 195 112.5L196 172Q178 175 160 172Z" fill="#FFFFFF"' + S1 + '/>' +
-        '<path d="M161 124Q178 121 195 124" stroke="#E6DDCF" stroke-width="1.3" fill="none"/>' +
-        '<path d="M160.4 158Q178 160 195.8 158" stroke="#C2643A" stroke-width="3" fill="none"/>' +
-        '<path d="M160.3 164Q178 166 195.9 164" stroke="#C2643A" stroke-width="1.3" fill="none"/>' +
-        '</g>';
-    }
-    return s + '</svg>';
-  }
-
   /* ------------------------------------------------------------------
      Small render helpers
      ------------------------------------------------------------------ */
@@ -910,20 +682,15 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
       '<span class="mk" aria-hidden="true">' + CHECK + '</span><span>' + esc(text) + '</span></button>';
   }
 
-  function bathOrder() { return ORDER === 'ba' ? ['B', 'A'] : ['A', 'B']; }
-
   function missing() {
     var m = [], id = SCREEN_IDS[state.screen];
     if (id === 'visit' && !state.visit) m.push('q-visit');
     if (id === 'who' && !state.who) m.push('q-who');
     if (id === 'boxes') {
-      if (!state.rate.night) m.push('q-night');
       if (!state.box) m.push('q-box');
+      if (!state.covered) m.push('q-covered');
+      if (!state.stops.length) m.push('q-stop');
     }
-    if (id === 'baths') bathOrder().forEach(function (b) {
-      var x = b.toLowerCase();
-      [x + 'Look', x + 'Trust'].forEach(function (r) { if (!state.rate[r]) m.push('q-' + r); });
-    });
     return m;
   }
   function qcls(id, miss) { return 'q' + (miss.indexOf(id) > -1 ? ' missing' : ''); }
@@ -956,8 +723,9 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
       '<div class="card figure">' + hallSVG() + '</div>' +
       '<p>' + esc(t('v_persona')) + '</p>' +
       '<blockquote class="story">' + esc(t('v_story')) + '</blockquote>' +
-      '<div class="card offer">' + label('v_offerLabel') + '<h2>' + esc(t('v_offerTitle_' + VARIANT)) + '</h2>' +
-        '<p>' + esc(t('v_offerBody_' + VARIANT)) + ' ' + esc(t('v_offerEnd')) + '</p></div>' +
+      '<blockquote class="story" id="quote"><p>' + esc(t('t_quote')) + '</p><footer class="by">' + esc(t('t_quoteBy')) + '</footer></blockquote>' +
+      '<div class="card offer">' + label('v_offerLabel') + '<h2>' + esc(t('v_offerTitle')) + '</h2>' +
+        '<p>' + esc(t('v_offerBody')) + ' ' + esc(t('v_offerEnd')) + '</p></div>' +
       stepsStrip() +
       '<div class="' + qcls('q-visit', miss) + '" id="q-visit"><p class="q-title">' + esc(t('v_ask')) + '</p><div class="choice">' +
         '<button type="button" class="btn btn-primary' + (v === 'notnow' ? ' is-off' : '') + '" data-act="visit" data-val="book" data-k="visit-book" aria-pressed="' + (v === 'book') + '">' +
@@ -983,7 +751,7 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
     return h + nav(miss);
   }
 
-  // What happens during the visit (identical in both versions)
+  // What happens during the visit
   function stepsStrip() {
     var steps = [['adviser', 'st_1'], ['route', 'st_2'], ['plan', 'st_3']];
     return '<div class="steps-box"><p class="q-title" id="steps-t">' + esc(t('st_title')) + '</p>' +
@@ -1011,11 +779,6 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
       '<p>' + esc(t('b_intro')) + '</p>' +
       '<article class="card" id="card-night">' +
         '<div class="box-head"><span class="badge">' + IC.moon + '</span><div>' + label('nb_label') + '<h2>' + esc(t('nb_name')) + '</h2></div></div>' +
-        '<div class="ba">' +
-          '<figure><span class="ba-tag" aria-hidden="true">' + esc(t('ba_before')) + '</span>' + nightSVG(false) + '</figure>' +
-          '<figure><span class="ba-tag" aria-hidden="true">' + esc(t('ba_after')) + '</span>' + nightSVG(true) + '</figure>' +
-        '</div>' +
-        '<div class="night-q">' + scale('night', 'nb_ask', miss) + '</div>' +
         '<ul class="items">' + item('light', 'nb_i1') + item('strips', 'nb_i2') + '</ul>' +
         '<p class="price">' + esc(t('nb_price')) + '</p>' + oneVisit() +
       '</article>' +
@@ -1031,41 +794,14 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
         opt('box', 'bath', t('bb_name'), state.box === 'bath', true) +
         opt('box', 'neither', t('b_neither'), state.box === 'neither', true) +
       '</div></div>' +
-      nav(miss);
-  }
-
-  function scale(key, titleKey, miss) {
-    var id = 'q-' + key;
-    var h = '<div class="' + qcls(id, miss) + '" id="' + id + '" role="group" aria-labelledby="' + id + '-t"><p class="q-title" id="' + id + '-t">' + esc(t(titleKey)) + '</p><div class="scale">';
-    ['0', '1', '2'].forEach(function (n) {
-      h += '<button type="button" data-act="rate" data-val="' + key + ':' + n + '" data-k="rate-' + key + '-' + n + '" aria-pressed="' + (state.rate[key] === n) + '">' + esc(t('sc_' + n)) + '</button>';
-    });
-    return h + '</div></div>';
-  }
-
-  function bathCard(b, miss) {
-    var x = b.toLowerCase();
-    var h = '<article class="card bath-card" id="card-' + b + '">' +
-      '<div class="bath-head"><span class="tag" aria-hidden="true">' + b + '</span><h2>' + esc(t('t_' + x)) + '</h2></div>' +
-      bathSVG(b) + '<p class="cap">' + esc(t('t_' + x + 'Cap')) + '</p>';
-    if (b === 'B') {
-      var sw = ['brass', 'oak', 'black'].map(function (f) {
-        return '<button type="button" class="sw" data-act="finish" data-val="' + f + '" data-k="finish-' + f + '" aria-pressed="' + (state.finish === f) + '">' +
-          '<span class="chip" aria-hidden="true" style="background:' + FINISH[f] + '">' + CHIP_DETAIL[f] + '</span><span>' + esc(t('f_' + f)) + '</span></button>';
-      }).join('');
-      h += '<div class="q" role="group" aria-labelledby="fin-t"><p class="q-title" id="fin-t">' + esc(t('t_finish')) + '</p>' +
-        '<div class="swatches">' + sw + '</div>' +
-        '<p class="finish-now" id="finishNow" aria-live="polite">' + esc(t('t_finishNow', { f: t('f_' + state.finish) })) + '</p></div>';
-    }
-    return h + scale(x + 'Look', 't_look', miss) + scale(x + 'Trust', 't_trust', miss) + '</article>';
-  }
-
-  function s3(miss) {
-    var order = bathOrder();
-    return label('t_label') + h1('t_title') +
-      '<blockquote class="story"><p>' + esc(t('t_quote')) + '</p><footer class="by">' + esc(t('t_quoteBy')) + '</footer></blockquote>' +
-      '<p>' + esc(t('t_intro')) + '</p>' +
-      bathCard(order[0], miss) + bathCard(order[1], miss) +
+      // Is money the barrier, or the missing trigger?
+      '<div class="' + qcls('q-covered', miss) + '" id="q-covered" role="group" aria-labelledby="q-covered-t"><p class="q-title" id="q-covered-t">' + esc(t('c_ask')) + '</p><div class="opts">' +
+        COVERED.map(function (c) { return opt('covered', c, t('c_' + c), state.covered === c, true); }).join('') +
+      '</div></div>' +
+      '<div class="' + qcls('q-stop', miss) + '" id="q-stop" role="group" aria-labelledby="q-stop-t"><p class="q-title" id="q-stop-t">' + esc(t('x_ask')) + '</p>' +
+        '<p class="q-hint">' + esc(t('multi')) + '</p><div class="opts">' +
+        STOPS.map(function (x) { return opt('stop', x, t('x_' + x), state.stops.indexOf(x) > -1, false); }).join('') +
+      '</div></div>' +
       nav(miss);
   }
 
@@ -1082,14 +818,14 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
   }
 
   function joinList(items) {
-    return items.map(function (x, i) { return i ? x.charAt(0).toLocaleLowerCase(state.lang) + x.slice(1) : x; }).join(t('listSep'));
+    // lower-case the first letter of later items, but never the pronoun "I"
+    return items.map(function (x, i) { return (i && !/^I\b/.test(x)) ? x.charAt(0).toLocaleLowerCase(state.lang) + x.slice(1) : x; }).join(t('listSep'));
   }
 
   // [label, value, group]. Groups become blank-line breaks in the WhatsApp text:
-  // 1 version + visit, 2 who suggests it, 3 boxes + hallway, 4 bathrooms + order + finish, 5 about you.
+  // 1 visit, 2 who should suggest it, 3 boxes + cost + barriers, 4 about you.
   function rows() {
     var na = t('s_na'), skip = t('s_skip'), v = state.visit, r = [];
-    r.push([t('s_version'), t('ver_' + VARIANT), 1]);
     r.push([t('s_visit'), v ? t(v === 'book' ? 'sv_book' : 'sv_notnow') : na, 1]);
     var reasons = REASONS.filter(function (x) { return state.reasons.indexOf(x) > -1; }).map(function (x) {
       return t((x === 'nothing' && v === 'book') ? 'r_nothing_yes' : 'r_' + x);
@@ -1097,13 +833,12 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
     r.push([t(v === 'notnow' ? 's_whatWould' : 's_whyYes'), reasons.length ? joinList(reasons) : skip, 1]);
     r.push([t('s_other'), cleanText(state.other) || skip, 1]);
     r.push([t('s_who'), state.who ? t('who_' + state.who) : na, 2]);
-    r.push([t('s_night'), state.rate.night ? t('sc_' + state.rate.night) : na, 3]);
     r.push([t('s_box'), state.box ? t({ night: 'nb_name', bath: 'bb_name', neither: 'b_neither' }[state.box]) : na, 3]);
-    r.push([t('s_order'), t('ord_' + ORDER), 4]);
-    RATES.forEach(function (k) { r.push([t('s_' + k), state.rate[k] ? t('sc_' + state.rate[k]) : na, 4]); });
-    r.push([t('s_finish'), t('f_' + state.finish) + (state.finishTouched ? '' : ' ' + t('s_default')), 4]);
-    r.push([t('s_age'), state.age ? t('a1_' + state.age) : skip, 5]);
-    r.push([t('s_live'), state.live ? t('a2_' + state.live) : skip, 5]);
+    r.push([t('s_covered'), state.covered ? t('c_' + state.covered) : na, 3]);
+    var stops = STOPS.filter(function (x) { return state.stops.indexOf(x) > -1; }).map(function (x) { return t('x_' + x); });
+    r.push([t('s_stop'), stops.length ? joinList(stops) : na, 3]);
+    r.push([t('s_age'), state.age ? t('a1_' + state.age) : skip, 4]);
+    r.push([t('s_live'), state.live ? t('a2_' + state.live) : skip, 4]);
     return r;
   }
 
@@ -1146,7 +881,7 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
       '</div>';
   }
 
-  var SCREENS = [s0, s1, sWho, s2, s3, s4, s5];  // same order as SCREEN_IDS
+  var SCREENS = [s0, s1, sWho, s2, s4, s5];  // same order as SCREEN_IDS
 
   /* ------------------------------------------------------------------
      Rendering, navigation, events
@@ -1213,26 +948,15 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
     go(state.screen - 1, 'replace');
   }
 
-  function toggleReason(r) {
-    var i = state.reasons.indexOf(r);
-    if (i > -1) state.reasons.splice(i, 1);
-    else if (r === 'nothing') state.reasons = ['nothing'];
+  // Multi-select lists; "nothing" excludes every other answer.
+  function toggleMulti(key, v) {
+    var list = state[key], i = list.indexOf(v);
+    if (i > -1) list.splice(i, 1);
+    else if (v === 'nothing') state[key] = ['nothing'];
     else {
-      state.reasons = state.reasons.filter(function (x) { return x !== 'nothing'; });
-      state.reasons.push(r);
+      state[key] = list.filter(function (x) { return x !== 'nothing'; });
+      state[key].push(v);
     }
-  }
-
-  function applyFinish() {
-    var svg = document.getElementById('bathB');
-    if (svg) {
-      svg.style.setProperty('--rail', FINISH[state.finish]);
-      svg.setAttribute('data-finish', state.finish);
-    }
-    var bs = document.querySelectorAll('[data-act="finish"]');
-    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute('data-val') === state.finish));
-    var fn = document.getElementById('finishNow');
-    if (fn) fn.textContent = t('t_finishNow', { f: t('f_' + state.finish) });
   }
 
   document.addEventListener('click', function (e) {
@@ -1251,18 +975,11 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
         var f = document.getElementById('followup');
         if (f) f.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
         break;
-      case 'reason': toggleReason(val); render(); break;
+      case 'reason': toggleMulti('reasons', val); render(); break;
       case 'who': state.who = val; render(); break;
       case 'box': state.box = val; render(); break;
-      case 'rate':
-        var p = val.split(':');
-        state.rate[p[0]] = p[1];
-        render();
-        break;
-      case 'finish':
-        state.finish = val; state.finishTouched = true;
-        applyFinish();
-        break;
+      case 'covered': state.covered = val; render(); break;
+      case 'stop': toggleMulti('stops', val); render(); break;
       case 'age': state.age = state.age === val ? null : val; render(); break;
       case 'live': state.live = state.live === val ? null : val; render(); break;
       case 'send':
@@ -1292,15 +1009,7 @@ textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(-
     window.scrollTo(0, 0);
   });
 
-  // Keep the assigned version and bathroom order in the address bar (see VARIANT / ORDER above).
-  try {
-    var u = new URL(window.location.href);
-    u.searchParams.set('v', VARIANT);
-    u.searchParams.set('o', ORDER);
-    history.replaceState({ s: 0, i: 0 }, '', u.href);
-  } catch (e) {
-    try { history.replaceState({ s: 0, i: 0 }, ''); } catch (e2) {}
-  }
+  try { history.replaceState({ s: 0, i: 0 }, ''); } catch (e) {}
   render({ animate: true });
 })();
 </script>
